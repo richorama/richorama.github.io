@@ -2,7 +2,7 @@
 layout: post
 title: A Magic 8 Ball That Makes Decisions
 date: 2026-11-20 13:00:00
-summary: A tiny Python Magic 8 Ball is an excuse to try Microsoft-Decision-1.1, and explore when a fast, inexpensive decision model is a better fit than generating another paragraph of text.
+summary: A tiny Python Magic 8 Ball is an excuse to try Microsoft-Decision-1.1 and explore when a fast, inexpensive decision model is a better fit than generating another paragraph of text.
 ---
 
 Sometimes you want an AI model to write an essay. Sometimes you just want it to pick an option.

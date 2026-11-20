@@ -9,7 +9,7 @@ It is possible to change this behavior by adding an attribute from the `Orleans.
 
 The default grain placement behavior in Orleans is to activate grains on a random silo in the cluster.
 
-However, it is possible to change this behavior on a grain-type basis, by adding an attribute from the `Orleans.Placement` namespace to the Grain interface.
+However, it is possible to change this behaviour on a grain-type basis by adding an attribute from the `Orleans.Placement` namespace to the grain interface.
 
 {% highlight c# %}
 using Orleans.Placement;
@@ -40,25 +40,25 @@ Use a local activation, create if not present.
 
 _You can choose a max/min number of activations for this grain._
 
-_It looks like using this placement will give you stateless worker behavior, and you'll potentially get multiple activations of the grain in every silo._ 
+_It looks like using this placement will give you stateless worker behavior, and you'll potentially get multiple activations of the grain in every silo._
 
 ### PreferLocalPlacement
 
 Placement strategy that indicates that new activations of this grain type should be placed on a local silo.
 
-_Presumably this only comes into affect when a grain is activated from another grain?_
+_Presumably this only comes into effect when a grain is activated from another grain?_
 
 ### LoadAwarePlacement
 
-Placement strategy that indicates that new activations of this grain type should be placed subject to the current load distribution across the deployment. This placement that takes into account CPU/Memory/ActivationCount.
+Placement strategy that indicates that new activations of this grain type should be placed subject to the current load distribution across the deployment. This placement takes into account CPU/Memory/ActivationCount.
 
 ## Observations
 
 After a quick look at the source code, it looks like the `[StatelessWorker]` attribute will override any placement attribute, which makes sense.
 
-Interestingly, there is an another placement attribute (`GraphPartitionPlacement`) which is marked as internal. The summary says it uses a graph partitioning algorithm.
+Interestingly, there is another placement attribute (`GraphPartitionPlacement`) which is marked as internal. The summary says that it uses a graph partitioning algorithm.
 
-I'm curious that the attribute is applied to the grain interface, and not the grain implementation, as it feels like more of an implementation detail. However, I expect the calling code needs the information.
+I'm curious that the attribute is applied to the grain interface and not the grain implementation, as it feels like more of an implementation detail. However, I expect the calling code needs the information.
 
 ## So which should you use?
 

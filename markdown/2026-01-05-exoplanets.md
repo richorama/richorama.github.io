@@ -13,7 +13,7 @@ How we used Python, NASA's Kepler data, and systematic validation to detect KIC 
 
 It started with a simple question: "What if we could find planets that others have missed?"
 
-NASA's Kepler and TESS missions have produced petabytes of public data, carefully analyzed by professional astronomers and citizen scientists alike. Thousands of exoplanets have been discovered. But in a dataset this vast, could there still be hidden signals waiting to be found?
+NASA's Kepler and TESS missions have produced petabytes of public data, carefully analysed by professional astronomers and citizen scientists alike. Thousands of exoplanets have been discovered. But in a dataset this vast, could there still be hidden signals waiting to be found?
 
 With modern tools like Python, open-source astronomy libraries, and systematic thinking, we set out to answer that question. What followed was a journey through data science, astrophysics, and the humbling reality of scientific validation. This is the story of how we found KIC 8554498 b—a potential new exoplanet with a strong signal that somehow slipped through previous searches.
 
@@ -25,7 +25,7 @@ We built our detection pipeline using:
 
 - **Lightkurve** (v2.5.1): NASA's official Python toolkit for Kepler and TESS data
 - **Astropy** (v7.2.0): Professional astronomy library with BLS (Box Least Squares) periodogram
-- **AstroQuery**: For cross-referencing against NASA's Exoplanet Archive and other catalogs
+- **AstroQuery**: For cross-referencing against NASA's Exoplanet Archive and other catalogues
 - **NumPy, SciPy, Matplotlib**: Standard scientific Python stack
 
 The choice to use **BLS over machine learning** was deliberate. While neural networks are powerful, they're black boxes. For a discovery that needs scientific validation, we wanted explainable, reproducible methods. BLS is the gold standard for transit detection—it fits box-shaped transit models to light curves and reports signal-to-noise ratios (SNR) that any astronomer can verify.
@@ -51,7 +51,7 @@ Before hunting for new planets, we needed to prove our pipeline worked. We teste
 
 Success! Our pipeline could detect known planets with extreme precision. We validated against three more confirmed planets:
 - L 98-59 d: 0.2% error
-- HD 23472 b: 0.1% error  
+- HD 23472 b: 0.1% error
 - TOI-700 c: 0.1% error
 
 With sub-0.3% accuracy across the board, we were ready to hunt.
@@ -64,13 +64,15 @@ We found 12 candidates across 6 targets. Exciting! Until we started validating..
 
 ### The Validation Crisis
 
-**TIC 307210830**: We found a 2.25-day planet with SNR of 1700. Incredible signal!  
+**TIC 307210830**: We found a 2.25-day planet with an SNR of 1700. Incredible signal!
+
 **Reality check**: This is L 98-59 d, discovered in 2019.
 
-**TIC 94986319**: A 0.98-day planet with SNR of 1850. Amazing!  
+**TIC 94986319**: A 0.98-day planet with an SNR of 1850. Amazing!
+
 **Reality check**: HD 23472 b, published in 2020.
 
-**TIC 410214986**: 10.4-day signal, SNR 1200.  
+**TIC 410214986**: 10.4-day signal, SNR 1200.
 **Reality check**: TOI-700 c, discovered in 2020.
 
 We had built a perfect planet detector. The problem? We were rediscovering planets that were already known.
@@ -80,9 +82,9 @@ We had built a perfect planet detector. The problem? We were rediscovering plane
 This was a crucial lesson. Initial detection is exciting, but validation is what separates science from wishful thinking. We implemented comprehensive cross-matching:
 
 - **Coordinate-based searches**: 60-arcsecond cone searches in NASA's Exoplanet Archive
-- **ExoFOP-TESS catalogs**: Check for Targets of Interest (TOIs)
+- **ExoFOP-TESS catalogues**: Check for Targets of Interest (TOIs)
 - **SIMBAD queries**: Find alternative star names
-- **Cross-reference everything**: A star might be cataloged under multiple identifiers
+- **Cross-reference everything**: A star might be catalogued under multiple identifiers
 
 We weren't just checking if a planet was known—we were checking if the *host star* had *any* known planets, because finding a second planet in a known system was also less interesting than finding something entirely new.
 
@@ -90,7 +92,7 @@ We weren't just checking if a planet was known—we were checking if the *host s
 
 After our validation reality check, we had a strategic insight: **stop looking at stars with known planets entirely.**
 
-The logic was simple: if professional surveys had already found planets around a star, they'd analyzed that data thoroughly. The odds of finding something genuinely new there were low. Instead, we should focus on stars that had *never* had a planetary detection.
+The logic was simple: if professional surveys had already found planets around a star, they'd analysed that data thoroughly. The odds of finding something genuinely new there were low. Instead, we should focus on stars that had *never* had a planetary detection.
 
 This meant:
 - Filtering out all known planet hosts upfront
@@ -100,7 +102,7 @@ This meant:
 We also tightened our detection thresholds:
 - **SNR > 10** (strong detection required)
 - **Depth > 100 ppm** (significant transits only)
-- **Novelty score > 3.0** (unusual characteristics prioritized)
+- **Novelty score > 3.0** (unusual characteristics prioritised)
 
 ## The Discovery: KIC 8554498
 
@@ -112,7 +114,7 @@ This Kepler target had:
 - **Zero known planets** (confirmed via NASA Archive)
 - A strong periodic signal at 4.78 days
 
-Initial BLS detection showed:
+The initial BLS detection showed:
 - **Period**: 4.7803 days
 - **Transit depth**: 383 ppm (0.038%)
 - **SNR**: 5837 (!!)
@@ -130,7 +132,7 @@ If this were an eclipsing binary (two stars orbiting each other), odd and even t
 
 **Our results**:
 - Odd transits (24 events): depth = 297.6 ppm
-- Even transits (24 events): depth = 325.8 ppm  
+- Even transits (24 events): depth = 325.8 ppm
 - Ratio: 0.913
 
 **Verdict**: ✅ PASS — Depths are statistically consistent (ratio should be 0.7-1.3 for planets)
@@ -186,21 +188,21 @@ When folding light curves to orbital phase, `folded.phase` returns `TimeDelta` o
 
 Early candidates looked exciting until validation showed they were known planets. We lost days chasing rediscoveries.
 
-**Solution**: Implement coordinate-based validation *before* getting excited. Cross-check everything against multiple catalogs. Accept that validation will reject most candidates—that's the scientific method working.
+**Solution**: Implement coordinate-based validation *before* getting excited. Cross-check everything against multiple catalogues. Accept that validation will reject most candidates—that's the scientific method working.
 
 ## What We Learned
 
 ### 1. **The Humility of Validation**
-Every exciting signal needs skeptical validation. Our pipeline's first "discoveries" were all known planets. This wasn't failure—it proved our detection accuracy. But it taught us that the hard part isn't finding signals; it's confirming they're genuinely new.
+Every exciting signal needs sceptical validation. Our pipeline's first "discoveries" were all known planets. This wasn't failure—it proved our detection accuracy. But it taught us that the hard part isn't finding signals; it's confirming they're genuinely new.
 
 ### 2. **Strategic Filtering Matters**
-We found more value in analyzing 5 truly unexplored stars than 50 stars with known planets. Quality over quantity. Novelty over confirmation bias.
+We found more value in analysing 5 truly unexplored stars than 50 stars with known planets. Quality over quantity. Novelty over confirmation bias.
 
 ### 3. **Explainable Methods Win**
 We chose BLS over machine learning deliberately. When presenting KIC 8554498 b to the scientific community, we can explain *exactly* how it was found, show the SNR calculation, reproduce every step. This transparency is crucial for scientific acceptance.
 
 ### 4. **Open Data is Powerful**
-Every byte of data we used is publicly available. Every library is open-source. Anyone with Python and curiosity can reproduce our results. This democratization of astronomy is remarkable—20 years ago, you'd need a telescope and institutional access.
+Every byte of data we used is publicly available. Every library is open-source. Anyone with Python and curiosity can reproduce our results. This democratisation of astronomy is remarkable—20 years ago, you'd need a telescope and institutional access.
 
 ### 5. **Bugs Are Features**
 Every error taught us something about Astropy's design, about astronomical data formats, about validation strategies. The TypeError that crashed our phase plotting? It forced us to understand TimeDelta objects properly. The known planet rediscoveries? They validated our pipeline accuracy.
@@ -209,13 +211,13 @@ Every error taught us something about Astropy's design, about astronomical data 
 
 ### Why Might This Have Been Missed?
 
-Professional surveys like the Kepler pipeline analyzed every target systematically. Why would they miss a signal with SNR of 5837?
+Professional surveys like the Kepler pipeline analysed every target systematically. Why would they miss a signal with an SNR of 5837?
 
 Possible reasons:
-1. **Threshold tuning**: Automated pipelines use SNR cutoffs calibrated for different objectives. A signal just below a threshold gets deprioritized.
+1. **Threshold tuning**: Automated pipelines use SNR cutoffs calibrated for different objectives. A signal just below a threshold gets deprioritised.
 2. **Data completeness**: We used 10 quarters; maybe early analyses used fewer.
 3. **Focus on bright stars**: Fainter targets get less follow-up attention.
-4. **Human verification**: With thousands of candidates, some signals might be deprioritized in triage.
+4. **Human verification**: With thousands of candidates, some signals might be deprioritised in triage.
 
 This isn't a failure of previous work—it's the nature of big data astronomy. Every analysis makes choices about where to focus limited resources. Our approach was different: targeted depth on specific stars rather than breadth across thousands.
 
@@ -231,7 +233,7 @@ This isn't a failure of previous work—it's the nature of big data astronomy. E
 
 We've prepared a scientific report for community review. The next phase requires:
 
-1. **Independent verification**: Other astronomers analyzing the same data
+1. **Independent verification**: Other astronomers analysing the same data
 2. **Stellar characterization**: Understanding the host star better
 3. **Centroid analysis**: Confirming the transit signal comes from KIC 8554498, not a background source
 4. **Follow-up observations**: Ground-based photometry, high-resolution imaging
@@ -292,7 +294,7 @@ periodogram = bls.autopower(minimum_period, objective='snr')
 # 4. Get best period and compute statistics
 idx_best = np.argmax(periodogram.power)
 best_period = periodogram.period[idx_best]
-stats = bls.compute_stats(periodogram.period[idx_best], 
+stats = bls.compute_stats(periodogram.period[idx_best],
                           periodogram.duration[idx_best],
                           periodogram.transit_time[idx_best])
 
@@ -303,7 +305,7 @@ stats = bls.compute_stats(periodogram.period[idx_best],
 ### Data Quality Matters
 
 Not all Kepler data is equal. We used:
-- **Quality flags**: `quality == 0` keeps only perfect data
+- **Quality flags**: `quality == 0` keeps only the best-quality data
 - **Bitmask filtering**: `bitmask=1130799` removes known instrumental issues
 - **Sigma clipping**: Removes outliers beyond 5σ
 - **Detrending**: Biweight filter with 0.5-day window removes stellar variability without removing transits
@@ -340,13 +342,14 @@ The AI didn't "discover" the planet—the signal is in the data, and the algorit
 5. **Documentation**: Explaining methods clearly for reproducibility
 
 The human provided:
+
 - Scientific intuition and strategy
-- Critical validation skepticism  
+- Critical validation scepticism
 - Strategic pivots (excluding known hosts)
 - Interpretation of results
 - Ethical responsibility for claims
 
-This "vibe coding" approach—writing code through natural language conversation with AI—dramatically accelerated development. What might have taken weeks of reading documentation and debugging became days of iterative refinement. This collaboration model—AI as tool, human as scientist—feels like the future of research. AI accelerates the technical work, humans provide creativity, skepticism, and judgment.
+This "vibe coding" approach—writing code through natural language conversation with AI—dramatically accelerated development. What might have taken weeks of reading documentation and debugging became days of iterative refinement. This collaboration model—AI as tool, human as scientist—feels like the future of research. AI accelerates the technical work; humans provide creativity, scepticism, and judgement.
 
 ## Conclusion: One Candidate, Many Lessons
 
@@ -356,10 +359,10 @@ We learned:
 - How professional astronomers detect exoplanets
 - Why validation is harder than detection
 - How to work with real scientific data and tools
-- The value of skepticism and rigorous testing
+- The value of scepticism and rigorous testing
 - That meaningful research is accessible with modern tools
 
-In an age where AI and open data are democratizing science, projects like this show what's possible. You don't need a research institution or years of training to contribute to human knowledge. You need curiosity, rigor, and respect for the scientific method.
+In an age where AI and open data are democratising science, projects like this show what's possible. You don't need a research institution or years of training to contribute to human knowledge. You need curiosity, rigour, and respect for the scientific method.
 
 The universe is full of planets waiting to be found. The data is public. The tools are free. The only question is: what will you discover?
 
@@ -385,10 +388,10 @@ The universe is full of planets waiting to be found. The data is public. The too
 
 *This post describes candidate KIC 8554498 b, detected using Kepler archival data. The detection awaits community validation and should be considered preliminary until confirmed by independent analysis and follow-up observations.*
 
-**Status**: Candidate (high confidence, awaiting validation)  
-**SNR**: 5837  
-**Period**: 4.7803 days  
-**Transits**: 48 detected over 229 days  
+**Status**: Candidate (high confidence, awaiting validation)
+**SNR**: 5837
+**Period**: 4.7803 days
+**Transits**: 48 detected over 229 days
 **Host**: KIC 8554498 (no previously known planets)
 
 ---

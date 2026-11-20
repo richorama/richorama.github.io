@@ -2,13 +2,13 @@
 layout: post
 title: Event Driven Map
 date: 2020-08-14 09:00:00
-summary: After implementing maps in react applications a few times, I have found that map components and react have have quite different, and largely incompatible abstractions.
+summary: After implementing maps in React applications a few times, I have found that map components and React have quite different, and largely incompatible, abstractions.
 ---
 
 ## The Problem
 
-After implementing maps in react applications a few times, I have found that map components
-and react have have quite different, and largely incompatible abstractions.
+After implementing maps in React applications a few times, I have found that map components
+and React have quite different, and largely incompatible, abstractions.
 
 A typical map control is initialised, with a DIV element it uses to render the map:
 
@@ -19,7 +19,7 @@ const position = [51.505, -0.09]
 const map = L.map('map').setView(position, 13)
 {% endhighlight %}
 
-You can then call methods on the map to change it's position and be notified of user interaction
+You can then call methods on the map to change its position and be notified of user interaction
 such as panning and zooming:
 
 {% highlight js %}
@@ -27,7 +27,7 @@ map.panTo(new L.LatLng(40.737, -73.923));
 map.on('moveend', () => console.log('the user moved the map'))
 {% endhighlight %}
 
-There are react component that wrap up this API, and provide a component instead:
+There are React components that wrap up this API and provide a component instead:
 
 {% highlight js %}
 <Map center={[51.505, -0.09]} zoom={13} />
@@ -36,7 +36,7 @@ There are react component that wrap up this API, and provide a component instead
 There are 3rd party components that do this to varying degrees of success. I have even been
 guilty of building similar components within a project to do the same thing.
 
-At first glance this looks much easier, neater and more reacty. For a simple map this is
+At first glance this looks much easier, neater and more React-y. For a simple map this is
 absolutely fine.
 
 The problems start to occur with user interaction. If we want to manipulate the map
@@ -47,7 +47,7 @@ parent component accordingly.
 We then find ourselves duplicating the internal state of the map control as state in the react component.
 
 There can be quite a bit of state, and this grows in complexity as we start using markers/popups,
-additional layers, etc...
+additional layers, etc.
 
 We also have to start writing code in the map component that looks at changes in the props to figure out
 what methods to call on the map.
@@ -73,8 +73,8 @@ to that event can subscribe.
 
 This removes the need to hold the value for the map centre as state.
 
-Likewise we can provide the same technique for zooming, adding/removing layers, displaying/hiding popups,
-etc...
+Likewise, we can use the same technique for zooming, adding/removing layers, displaying/hiding popups,
+etc.
 
 It means we end up with a map component that looks like this (simplified example) which doesn't
 require any props:
@@ -115,7 +115,7 @@ Likewise, they can subscribe to changes in the map:
 PubSub.subscribe('map_moved', this.handleMoveMap)
 {% endhighlight %}
 
-I have implemented a simple example application which display earthquake locations.
+I have implemented a simple example application which displays earthquake locations.
 
 [Example application](https://richorama.github.io/event-driven-map/)
 

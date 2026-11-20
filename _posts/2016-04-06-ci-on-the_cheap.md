@@ -8,7 +8,7 @@ summary:    I used Azure Web Apps to build my small .NET application, which is h
 Continuous integration is a development practice where every commit to a repository is built and tested.
 
 There are some excellent services available, such as [Travis CI](https://travis-ci.org/) and
-[AppVeyor](https://www.appveyor.com/) which you should use. They're even free for open source projects.
+[AppVeyor](https://www.appveyor.com/), which you should use. They're even free for open source projects.
 
 I wanted to build my small .NET application, which is held in a private BitBucket repository, without
 having to pay anything for a CI service. I don't need all the bells and whistles,
@@ -18,10 +18,10 @@ I just want a service to build my code and run the tests (I'm too lazy to run th
 of this already. It integrates with BitBucket and GitHub, and will fetch my project on every commit and build it.
 It's just missing the last mile of being able to run the tests and notify me of any problems.
 
-The good news, is that you can customise your build script, and get it to do the remaining pieces.
+The good news is that you can customise your build script and get it to do the remaining pieces.
 
-To do that, you'll need to generate a build script, to do that you'll need the Azure CLI tooling, which is a
-node.js module. I'm assuming you've already got Node.js installed.
+To do that, you'll need to generate a build script using the Azure CLI tooling, which is a
+Node.js module. I'm assuming you've already got Node.js installed.
 
 Here's the process:
 
@@ -51,7 +51,7 @@ __Customise the deployment script:__
 
 Now you can add some lines to build your tests project, and run the tests.
 
-Identify the point in the build script after the nuget packages have been restored, and the project has been built, and insert this line,
+Identify the point in the build script after the NuGet packages have been restored and the project has been built, and insert this line
 to build your project containing the tests:
 
 {% highlight text %}
@@ -69,7 +69,7 @@ echo Running tests
 vstest.console.exe "%DEPLOYMENT_SOURCE%\bin\Debug\TestProject.dll" > testoutput.txt 2>&1
 {% endhighlight %}
 
-I then use curl to call the sendgrid API, to email me the test output file:
+I then use curl to call the SendGrid API to email me the test output file:
 
 {% highlight text %}
 IF /I !ERRORLEVEL! NEQ 0 (
@@ -82,6 +82,6 @@ IF /I !ERRORLEVEL! NEQ 0 (
 > The code should be immediately after the test runner.
 
 There you are. After you've added the deployment files to the repo, and pushed it, Azure Web Apps should start building and running your tests.
-You might want to extend this further, and send emails when deployments have been successful/unsuccessful.
+You might want to extend this further and send emails when deployments have succeeded or failed.
 
 Happy CIing!

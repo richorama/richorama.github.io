@@ -7,7 +7,7 @@ Orleans has seen lots of improvements over the last year, in terms of the client
 
 ---
 
-Orleans has seen lots of improvements over the last year, in terms of the client APIs, the configuration and installation.
+Orleans has seen lots of improvements over the last year in terms of the client APIs, configuration and installation.
 So the process of getting started is now a little different. Let's walk through setting up a grain, with a silo host and client application.
 
 ## Creating the grains
@@ -19,17 +19,17 @@ First of all, open Visual Studio and create a class library which will host our 
 You can now put grain interfaces and implementations side-by-side in the same assembly, so let's do that.
 
 > Is it a good idea to put grain interfaces and implementations in the same assembly? The advantages are
-that it can reduce the number of projects you have in you solution, and it could be used for 'internal' grains, which
+that it can reduce the number of projects you have in your solution, and it could be used for 'internal' grains, which
 you don't want to allow access to from outside the silo. The disadvantages are that you give the client code the implementation
 which you don't want them to execute directly.
 
-Orleans is now delivered by a number of nuget packages, so let's install them:
+Orleans is now delivered by a number of NuGet packages, so let's install them:
 
 {% highlight text %}
 PM> Install-Package Microsoft.Orleans.OrleansCodeGenerator.Build
 {% endhighlight %}
 
-We can now create an interface for our like, like this:
+We can now create an interface for our grain, like this:
 
 {% highlight c# %}
 using Orleans;
@@ -66,9 +66,9 @@ That's the grains, now let's create some calling code.
 
 ## Creating the client
 
-Let's create a simple command line executable to act as a client.
+Let's create a simple command-line executable to act as a client.
 
-Once added to the solution, add the client nuget packages:
+Once added to the solution, add the client NuGet packages:
 
 {% highlight text %}
 PM> Install-Package Microsoft.Orleans.Client
@@ -119,20 +119,20 @@ class Program
 }
 {% endhighlight %}
 
-Note previously the initialisation required a config file. This is being phased out in favour of programmatic configuration (see `ClientConfiguration.LocalhostSilo()`).
+Note that previously the initialisation required a config file. This is being phased out in favour of programmatic configuration (see `ClientConfiguration.LocalhostSilo()`).
 
 ## Creating the server
 
 There are lots of ways to host an Orleans silo, but let's write a separate console application to do that.
 
-Create a command line application, and install the following nuget packages:
+Create a command-line application and install the following NuGet packages:
 
 {% highlight text %}
 PM> Install-Package Microsoft.Orleans.Server
 PM> Install-Package Microsoft.Extensions.DependencyInjection.Abstractions -Pre
 {% endhighlight %}
 
-Note the Dependency Injection package is a pre-release, which means it can't be shipped with the Orleans nugets. This has to be installed separately.
+Note that the Dependency Injection package is a pre-release, which means it can't be shipped with the Orleans NuGet packages. It has to be installed separately.
 
 {% highlight c# %}
 using Orleans.Runtime.Configuration;
@@ -161,7 +161,7 @@ class Program
 
 Note we're using the programmatic configuration in a similar way to the client.
 
-Build the application, and then manually copy the DLL containing the grains into an `bin\debug\Applications\` directory.
+Build the application, and then manually copy the DLL containing the grains into a `bin\debug\Applications\` directory.
 This is one of the places the silo host will look when discovering grain assemblies.
 
 Start both applications up, and you'll have an Orleans client talking to a server :¬)

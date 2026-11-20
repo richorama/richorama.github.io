@@ -28,7 +28,7 @@ After a quick play with the service, there are some interesting things to note:
    download/update/delete all of your data. They have full read/write permission
    to all the data in your Azure Map service.
 
-1. The API services are CORS enabled, so you can upload/download and perform
+1. The API services are CORS-enabled, so you can upload/download and perform
    queries directly from the browser. Nice.
 
 1. The Data API allows you to upload a data 'set' at a time. You can update a
@@ -57,10 +57,10 @@ After a quick play with the service, there are some interesting things to note:
    didn't help me to identify the cause of the problem
    ` Upload request failed.\nYour data has been removed as we encountered the following problems with it: System.Threading.Tasks.Task'1[System.String[]] `
 
-1. Although I haven't explored much of functionality, the
+1. Although I haven't explored much of the functionality, the
    [Azure Maps Web Control](https://azuremapscodesamples.azurewebsites.net/)
    does look promising. Although I think it's unfortunate that you need a subscription to use it.
-   It should be released as a free, and open source library.
+   It should be released as a free and open-source library.
 
 ## My Own Admin Portal
 
@@ -77,6 +77,6 @@ It's open source, and you can contribute to it on
 
 The Azure Maps Data Service is in preview, and we can't expect a polished
 product. However there are a number of problems with the current offering, which
-need to be addressed before it could be used for real world problems.
+need to be addressed before it could be used for real-world problems.
 
 I'm keeping an eye on it.

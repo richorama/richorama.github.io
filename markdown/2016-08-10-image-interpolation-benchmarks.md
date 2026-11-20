@@ -9,7 +9,7 @@ I am attempting to improve the performance of image resizing in C#.
 
 I am attempting to improve the performance of image resizing in C#. [This StackOverflow](http://stackoverflow.com/a/11025428/349014) answer provided some excellent pointers for improving performance.
 
-I found these tips make a difference:
+I found these tips made a difference:
 
 * Set pixel format to `PixelFormat.Format32bppPArgb` when creating a Bitmap.
 * Set `Graphics.CompositingMode` to `CompositingMode.SourceCopy`.
@@ -17,13 +17,13 @@ I found these tips make a difference:
 
 However, the last piece of advice reduces the quality when resizing. This is particularly bad when creating thumbnails.
 
-So how do the different interpolation modes compare against each other in performance?
+So how do the different interpolation modes compare with each other in terms of performance?
 
 ![](/images/interpolation-compared.png)
 
 (lower is better)
 
-But how do they compare in image quality? I have scaled an image to 10% of it's original size using each technique (slowest first).
+But how do they compare in image quality? I have scaled an image to 10% of its original size using each technique (slowest first).
 
 __Low__
 
@@ -35,7 +35,7 @@ __Bilinear__
 
 __Bicubic__
 
-![](/images/Bilinear.png)
+![](/images/Bicubic.png)
 
 __HighQualityBilinear__
 
@@ -43,7 +43,7 @@ __HighQualityBilinear__
 
 __HighQualityBicubic__
 
-![](/images/HighQualityBilinear.png)
+![](/images/HighQualityBicubic.png)
 
 __High__
 
@@ -55,7 +55,7 @@ __NearestNeighbor__
 
 ## Conclusion
 
-It seems to me that the sweet spot is anything starting with 'High'. These seem to have a good enough quality, and an acceptable performance. The `NearestNeighbor` is really ugly, but if you want pure performance, or you're not making a big difference to the scale, you might get away with it.
+It seems to me that the sweet spot is anything starting with 'High'. These seem to have good enough quality and acceptable performance. `NearestNeighbor` is really ugly, but if you want pure performance, or you're not making a big difference to the scale, you might get away with it.
 
 ## Image scaling source code
 

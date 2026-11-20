@@ -3,19 +3,19 @@
 Published: 2023-12-21  
 Canonical HTML: https://richorama.github.io/2023/12/21/logic-apps-openai/
 
-GenAI can also be used in a variety of ways to support 'back end' processes. Azure Logic Apps provides a great way to implement business process, with it's rich set of connectors and visual workflow designer. This guide talks through a simple example of a Logic App that calls the Azure OpenAI API.
+GenAI can also be used in a variety of ways to support 'back end' processes. Azure Logic Apps provides a great way to implement business processes, with its rich set of connectors and visual workflow designer. This guide talks through a simple example of a Logic App that calls the Azure OpenAI API.
 
 ---
 
 Most of the GenAI use cases we see are the 'copilot' experiences, with a chat assistant helping a user to complete a task.
 
-However GenAI can also be used in a variety of ways to support 'back end' processes, such as:
+However, GenAI can also be used in a variety of ways to support 'back end' processes, such as:
 
 * Classify documents/emails
 * Converting unstructured data into structured data
 * Summarisation of documents/conversations
 
-Azure Logic Apps provides a great way to implement business process, with it's rich set of connectors and visual workflow designer.
+Azure Logic Apps provides a great way to implement business processes, with its rich set of connectors and visual workflow designer.
 
 At the time of writing, the native connectors for Azure OpenAI are in private preview, so this post describes how to call the OpenAI API from a Logic App using the HTTP action.
 
@@ -27,7 +27,7 @@ Stepping through each action in the workflow:
 
 ## When a blob is added or updated
 
-This is the trigger for the Logic App. Logic apps can be triggered in a few different ways, including in response to an HTTP request, a timer or an event. In this case we are triggering the workflow when a blob is added to an Azure Storage Container. This give us access to the name of the the blob that was written.
+This is the trigger for the Logic App. Logic Apps can be triggered in a few different ways, including in response to an HTTP request, a timer or an event. In this case we are triggering the workflow when a blob is added to an Azure Storage container. This gives us access to the name of the blob that was written.
 
 ## Read blob content
 
@@ -39,7 +39,7 @@ We now need to make an HTTP request to the OpenAI endpoint, passing in the conte
 
 ![](/images/settings.png)
 
-> I would normally suggest using KeyVault to store credentials such as the OpenAI API key.
+> I would normally suggest using Key Vault to store credentials such as the OpenAI API key.
 
 ## Parse JSON
 
@@ -57,13 +57,13 @@ In this last step we write the summary blob to a different storage container. Th
 
 # Conclusion
 
-Although a simple use case, this acts as a reference for how Logic Apps can be used to integrate other systems with the Azure OpenAI API to build automations using GenAI.
+Although this is a simple use case, it acts as a reference for how Logic Apps can be used to integrate other systems with the Azure OpenAI API to build automations using GenAI.
 
 # Reference
 
 ## Native OpenAI connectors
 
-A Microsoft blob post which demonstrates how the native OpenAI connectors can be used to build worklows. These are currently in a private preview.
+A Microsoft blog post which demonstrates how the native OpenAI connectors can be used to build workflows. These are currently in private preview.
 
 [https://techcommunity.microsoft.com/t5/azure-integration-services-blog/use-logic-apps-to-build-intelligent-openai-applications/ba-p/4014121](https://techcommunity.microsoft.com/t5/azure-integration-services-blog/use-logic-apps-to-build-intelligent-openai-applications/ba-p/4014121)
 
@@ -244,5 +244,5 @@ A Microsoft blob post which demonstrates how the native OpenAI connectors can be
               }
           }
       }
-  }    
+  }
 {% endhighlight %}

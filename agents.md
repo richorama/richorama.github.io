@@ -12,7 +12,7 @@ cloud architecture, AI, mapping, Microsoft Azure, and developer tools.
 
 ## [A Magic 8 Ball That Makes Decisions](https://richorama.github.io/2026/11/20/decision-magic-8-ball/)
 
-Published 2026-11-20. A tiny Python Magic 8 Ball is an excuse to try Microsoft-Decision-1.1, and explore when a fast, inexpensive decision model is a better fit than generating another paragraph of text.
+Published 2026-11-20. A tiny Python Magic 8 Ball is an excuse to try Microsoft-Decision-1.1 and explore when a fast, inexpensive decision model is a better fit than generating another paragraph of text.
 
 [Markdown](https://richorama.github.io/markdown/2026-11-20-decision-magic-8-ball.md)
 
@@ -48,19 +48,19 @@ Published 2025-07-21. I asked various AI language models to create self-portrait
 
 ## [Microsoft Tooling for Application Modernisation](https://richorama.github.io/2024/02/09/azure-modernisation-tooling/)
 
-Published 2024-02-09. Microsoft provide various tooling options for application modernisation. Whether you are working with ASP.NET or Java, Microsoft provides a range of tools to help you discover, containerise, and migrate your applications to Azure
+Published 2024-02-09. Microsoft provides various tooling options for application modernisation. Whether you are working with ASP.NET or Java, Microsoft provides a range of tools to help you discover, containerise, and migrate your applications to Azure.
 
 [Markdown](https://richorama.github.io/markdown/2024-02-09-azure-modernisation-tooling.md)
 
 ## [2023 Reading List](https://richorama.github.io/2023/12/31/reading-list/)
 
-Published 2023-12-31. A compilation of the books I have listened to or read in 2023. I started listening to audiobooks while doing household tasks and during commutes. The standout book for the author was 'Shoe Dog' by Phil Knight, the story of the founding of Nike, which received a five-star rating.
+Published 2023-12-31. A compilation of the books I have listened to or read in 2023. I started listening to audiobooks while doing household tasks and during commutes. The standout book was 'Shoe Dog' by Phil Knight, the story of the founding of Nike, which received a five-star rating.
 
 [Markdown](https://richorama.github.io/markdown/2023-12-31-reading-list.md)
 
 ## [Connecting Azure Logic Apps to Azure OpenAI](https://richorama.github.io/2023/12/21/logic-apps-openai/)
 
-Published 2023-12-21. GenAI can also be used in a variety of ways to support 'back end' processes. Azure Logic Apps provides a great way to implement business process, with it's rich set of connectors and visual workflow designer. This guide talks through a simple example of a Logic App that calls the Azure OpenAI API.
+Published 2023-12-21. GenAI can also be used in a variety of ways to support 'back end' processes. Azure Logic Apps provides a great way to implement business processes, with its rich set of connectors and visual workflow designer. This guide talks through a simple example of a Logic App that calls the Azure OpenAI API.
 
 [Markdown](https://richorama.github.io/markdown/2023-12-21-logic-apps-openai.md)
 
@@ -72,13 +72,13 @@ Published 2023-09-05. There are many use cases for generative AI, but one that m
 
 ## [ChatGPT Tips and Tricks](https://richorama.github.io/2023/06/14/chatgpt-tips-and-tricks/)
 
-Published 2023-06-14. The ChatGPT interface is much more flexible than the chat, text generation and summarisation examples often cited. As a developer there are a few interesting use cases I have played with briefly. Here are a few examples.
+Published 2023-06-14. The ChatGPT interface is much more flexible than the chat, text generation and summarisation examples often cited. As a developer, there are a few interesting use cases I have played with briefly. Here are a few examples.
 
 [Markdown](https://richorama.github.io/markdown/2023-06-14-chatgpt-tips-and-tricks.md)
 
 ## [GitHub Copilot Tips and Tricks](https://richorama.github.io/2023/06/01/github-copilot-tips-and-tricks/)
 
-Published 2023-06-01. Some tips and tricks for using GitHub Copilot in VSCode
+Published 2023-06-01. Some tips and tricks for using GitHub Copilot in VS Code
 
 [Markdown](https://richorama.github.io/markdown/2023-06-02-github-copilot-tips-and-tricks.md)
 
@@ -126,7 +126,7 @@ Published 2020-11-14. I bought a £50 security camera off Amazon to improve secu
 
 ## [Command Driven Map](https://richorama.github.io/2020/11/13/command-driven-map/)
 
-Published 2020-11-13. I have found an approach that works well when building web based map applications in React.js. I've found in the past that map components can get very complicated very quickly making the map control hard to maintain and hard to add new features to.
+Published 2020-11-13. I have found an approach that works well when building web-based map applications in React.js. I've found in the past that map components can get very complicated very quickly, making the map control hard to maintain and hard to add new features to.
 
 [Markdown](https://richorama.github.io/markdown/2020-11-13-command-driven-map.md)
 
@@ -138,7 +138,7 @@ Published 2020-10-19. I recently worked on an internal project with a team of gr
 
 ## [Event Driven Map](https://richorama.github.io/2020/08/14/event-driven-map/)
 
-Published 2020-08-14. After implementing maps in react applications a few times, I have found that map components and react have have quite different, and largely incompatible abstractions.
+Published 2020-08-14. After implementing maps in React applications a few times, I have found that map components and React have quite different, and largely incompatible, abstractions.
 
 [Markdown](https://richorama.github.io/markdown/2020-08-14-event-driven-map.md)
 
@@ -156,13 +156,13 @@ Published 2019-07-04. Azure Maps consists of a set of geospatial REST APIs and a
 
 ## [Roll your own Vector Tile service](https://richorama.github.io/2019/02/05/roll-your-own-vector-tile-service/)
 
-Published 2019-02-05. Vector Tiles are an efficient way of displaying a large amount of data on a mapping control. This post we build a simple vector tile server using node. The server will generate mapping tiles on the fly, and return them to the browser as protobuf encoded vector tiles.
+Published 2019-02-05. Vector Tiles are an efficient way of displaying a large amount of data on a mapping control. In this post, we build a simple vector tile server using Node.js. The server will generate mapping tiles on the fly and return them to the browser as protobuf-encoded vector tiles.
 
 [Markdown](https://richorama.github.io/markdown/2019-02-05-roll-your-own-vector-tile-service.md)
 
 ## [Rendering leaflet.js tiles in the browser](https://richorama.github.io/2018/08/22/rendering-leaflet-tiles-in-the-browser/)
 
-Published 2018-08-22. I wrote a fractral viewer using Leaflet.js which renders map tiles in the browser using a pool of service workers.
+Published 2018-08-22. I wrote a fractal viewer using Leaflet.js which renders map tiles in the browser using a pool of service workers.
 
 [Markdown](https://richorama.github.io/markdown/2018-08-22-rendering-leaflet-tiles-in-the-browser.md)
 
@@ -180,13 +180,13 @@ Published 2018-02-21. Dev East is a single day, single track software developer 
 
 ## [Bulk inserting data into SQL Server](https://richorama.github.io/2017/11/28/sql-bulk-copy/)
 
-Published 2017-11-28. Let's say with have a simple table in SQL Server in which we want to insert thousands of values (Guids) from a .NET application.
+Published 2017-11-28. Let's say we have a simple table in SQL Server in which we want to insert thousands of values (GUIDs) from a .NET application.
 
 [Markdown](https://richorama.github.io/markdown/2017-11-28-sql-bulk-copy.md)
 
 ## [Review of the HP Envy 13](https://richorama.github.io/2017/03/22/hp-envy/)
 
-Published 2017-03-22. I was in the market for a new laptop for work. I wanted a 13" (ish) Core i7 (7th gen), 16GB RAM and a 512 GB SSD to replace my 6 year old Lenovo X1. I compared a few laptops on the market, here's the summary
+Published 2017-03-22. I was in the market for a new laptop for work. I wanted a 13" (ish) Core i7 (7th gen), 16GB RAM and a 512 GB SSD to replace my 6-year-old Lenovo X1. I compared a few laptops on the market; here's the summary.
 
 [Markdown](https://richorama.github.io/markdown/2017-03-22-hp-envy.md)
 
@@ -222,19 +222,19 @@ Published 2016-04-06. I used Azure Web Apps to build my small .NET application, 
 
 ## [Syncing data with SQL Server](https://richorama.github.io/2015/11/19/syncing-data-with-sql-server/)
 
-Published 2015-11-19. When building occasionally connected apps, we frequently want to synchronize data between client and server. It's common to build REST APIs to retrieve records from a database that have changed since we last connected.
+Published 2015-11-19. When building occasionally connected apps, we frequently want to synchronise data between client and server. It's common to build REST APIs to retrieve records from a database that have changed since we last connected.
 
 [Markdown](https://richorama.github.io/markdown/2015-11-19-syncing-data-with-sql-server.md)
 
 ## [Reactify](https://richorama.github.io/2015/11/06/reactify/)
 
-Published 2015-11-06. In this post we'll look at using react to render the data on the screen
+Published 2015-11-06. In this post we'll look at using React to render the data on the screen.
 
 [Markdown](https://richorama.github.io/markdown/2015-11-06-reactify.md)
 
 ## [Enter the Browser](https://richorama.github.io/2015/10/02/enter-the-browser/)
 
-Published 2015-10-02. In this post we'll look at moving code into the browser, to make a single page application - the node way!
+Published 2015-10-02. In this post we'll look at moving code into the browser to make a single-page application—the node way!
 
 [Markdown](https://richorama.github.io/markdown/2015-10-02-enter-the-browser.md)
 
@@ -246,25 +246,25 @@ Published 2015-09-25. In this post we'll look at persisting data to a database. 
 
 ## [Serving Angle Brackets](https://richorama.github.io/2015/09/21/serving-angle-brackets/)
 
-Published 2015-09-21. In this series of blog posts, we're looking at how to set up a simple web app in node. In this post we're going to put the plumbing in for serving html, both static and dynamic pages.
+Published 2015-09-21. In this series of blog posts, we're looking at how to set up a simple web app in node. In this post we're going to put the plumbing in for serving HTML, both static and dynamic pages.
 
 [Markdown](https://richorama.github.io/markdown/2015-09-21-serving-angle-brackets.md)
 
 ## [Setting up Node and Express](https://richorama.github.io/2015/09/18/setting-up-node-and-express/)
 
-Published 2015-09-18. I've been talking to a few people lately about how I build web applications. There's no single right-way of doing it, but here's my workflow, split into small blog posts you can follow.
+Published 2015-09-18. I've been talking to a few people lately about how I build web applications. There's no single right way of doing it, but here's my workflow, split into small blog posts you can follow.
 
 [Markdown](https://richorama.github.io/markdown/2015-09-18-setting-up-node-and-express.md)
 
 ## [Setting up a Google Hangout On Air](https://richorama.github.io/2015/05/21/setting-up-a-google-hangout-on-air/)
 
-Published 2015-05-21. Setting up a Google Hangout is not obvious, here are the steps I take to create one.
+Published 2015-05-21. Setting up a Google Hangout is not obvious; here are the steps I take to create one.
 
 [Markdown](https://richorama.github.io/markdown/2015-05-21-setting-up-a-google-hangout-on-air.md)
 
 ## [Optimistic Concurrency in Orleans](https://richorama.github.io/2015/01/22/optimistic-concurrency-in-orleans/)
 
-Published 2015-01-22. the Storage Provider infrastructure in Orleans exposes an 'Etag' field representing a particular revision of the data in the underlying storage system. This can be used to detect writes competing writes to overwrite grain state.
+Published 2015-01-22. The Storage Provider infrastructure in Orleans exposes an 'Etag' field representing a particular revision of the data in the underlying storage system. This can be used to detect competing writes that would overwrite grain state.
 
 [Markdown](https://richorama.github.io/markdown/2015-01-22-optimistic-concurrency-in-orleans.md)
 
@@ -276,7 +276,7 @@ Published 2015-01-13. A post discussing a future possibility for deploying Orlea
 
 ## [Running io.js on Azure Websites](https://richorama.github.io/2015/01/12/iojs-on-azure-websites/)
 
-Published 2015-01-12. You can run io.js on Azure Websites easily, by configuring azure to use a custom node version. This blog shows you how.
+Published 2015-01-12. You can run io.js on Azure Websites easily by configuring Azure to use a custom Node version. This blog shows you how.
 
 [Markdown](https://richorama.github.io/markdown/2015-01-12-iojs-on-azure-websites.md)
 
@@ -288,23 +288,23 @@ Published 2015-01-02. It is possible to change this behavior by adding an attrib
 
 ## [Bootstrap provider in Orleans](https://richorama.github.io/blog/2015/01/02/bootstrap-providers-in-orleans/)
 
-Published 2015-01-02. The bootstrap provider enables you to hook in some code at silo startup. There are a variety of reasons for doing this, perhaps you want to set some local grains up, or initialize some data. The Hub design pattern makes use of the bootstrap provider create a stateless worker in each Silo.
+Published 2015-01-02. The bootstrap provider enables you to hook in some code at silo startup. There are a variety of reasons for doing this; perhaps you want to set some local grains up, or initialise some data. The Hub design pattern makes use of the bootstrap provider to create a stateless worker in each silo.
 
 [Markdown](https://richorama.github.io/markdown/2015-01-02-bootstrap-providers-in-orleans.md)
 
 ## [Languages](https://richorama.github.io/blog/2014/12/31/languages/)
 
-Published 2014-12-31. In the office we have a healthy, ongoing discussion about language choice. We generally discuss some hypothetical long term (10, 25, 100 year?) software project, and what language would be the most suitable.
+Published 2014-12-31. In the office we have a healthy, ongoing discussion about language choice. We generally discuss some hypothetical long-term (10, 25, 100 year?) software project, and which language would be the most suitable.
 
 [Markdown](https://richorama.github.io/markdown/2014-12-31-languages.md)
 
 ## [Thoughts on Julia](https://richorama.github.io/blog/2014/12/10/thoughts-on-julia/)
 
-Published 2014-12-10. I have been playing around with the Julia programming language for about a week. I like it. It has a easy to read syntax, and makes sense.
+Published 2014-12-10. I have been playing around with the Julia programming language for about a week. I like it. It has an easy-to-read syntax, and makes sense.
 
 [Markdown](https://richorama.github.io/markdown/2014-12-10-thoughts-on-julia.md)
 
-## [Farewell Wordpress](https://richorama.github.io/blog/2014/12/10/farewell-wordpress/)
+## [Farewell WordPress](https://richorama.github.io/blog/2014/12/10/farewell-wordpress/)
 
 Published 2014-12-10. I have moved my blog to GitHub
 

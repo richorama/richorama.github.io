@@ -2,10 +2,10 @@
 layout:     post
 title:      Setting up Node and Express
 date:       2015-09-18 14:51:00
-summary:    I've been talking to a few people lately about how I build web applications. There's no single right-way of doing it, but here's my workflow, split into small blog posts you can follow. 
+summary:    I've been talking to a few people lately about how I build web applications. There's no single right way of doing it, but here's my workflow, split into small blog posts you can follow.
 ---
 
-I've been talking to a few people lately about how I build web applications. There's no single right-way of doing it, but here's my workflow, split into small blog posts you can follow. 
+I've been talking to a few people lately about how I build web applications. There's no single right way of doing it, but here's my workflow, split into small blog posts you can follow.
 
 First of all, let's create a web server using node.js.
 
@@ -13,7 +13,7 @@ First of all, let's create a web server using node.js.
 
 As a prerequisite, install node.js. You can download the latest version [here](https://nodejs.org/en/download/).
 
-You'll also need somewhere on your computer to save the files you're going to create. Using your console, navigate to the correct place, and create a directory:
+You'll also need somewhere on your computer to save the files you're going to create. Using your console, navigate to the correct place and create a directory:
 
 {% highlight text %}
 > mkdir my-app
@@ -26,7 +26,7 @@ You'll also need somewhere on your computer to save the files you're going to cr
 
 [Express](http://expressjs.com/) is a framework which makes it easy to write web servers in node.
 
-All the files you need are stored in the [npm repository](https://www.npmjs.com/). This is database of packages for node.js. You'll find express [here](https://www.npmjs.com/package/express).
+All the files you need are stored in the [npm repository](https://www.npmjs.com/). This is a database of packages for node.js. You'll find Express [here](https://www.npmjs.com/package/express).
 
 To install express, you just need to type:
 
@@ -40,13 +40,13 @@ You'll notice that a `node_modules` directory is created, with an `express` sub-
 
 Now let's create a basic web server and start listening on port 8080 for web requests.
 
-You need to create a JavaScript file, you can use your favourite text editor. Let's call it `server.js`:
+You need to create a JavaScript file; you can use your favourite text editor. Let's call it `server.js`:
 
 {% highlight JavaScript %}
 // load the express package
 var express = require('express');
 
-// create an express application 
+// create an express application
 var app = express();
 
 // handle GET requests at /
@@ -63,7 +63,7 @@ app.listen(8080);
 Some things to note about what we've written:
 
 1. The express package can be used to create multiple web servers listening on different ports, which is why we need to call `express()` to create an instance of an application.
-1. We call `app.get(...)` to register a route that listens to GET requests that match the supplied path. You can also call `app.post()`, `app.put()` etc... or `app.all()`.
+1. We call `app.get(...)` to register a route that listens to GET requests that match the supplied path. You can also call `app.post()`, `app.put()`, etc., or `app.all()`.
 1. When registering a route, you supply a function which gets called every time a matching request is received. The function should have `req` and `res` arguments, which represent the request and response data respectively.
 1. You must tell the application which port to listen on to start the web server.
 
@@ -77,7 +77,7 @@ Now point your browser to `http://localhost:8080/` and you should see `hello wor
 
 ## Package.json
 
-It is a good idea to create a `package.json` file. Its not necessary, but its useful for keeping track of the packages your application uses.
+It is a good idea to create a `package.json` file. It's not necessary, but it's useful for keeping track of the packages your application uses.
 
 To create one, run:
 
@@ -87,14 +87,14 @@ To create one, run:
 
 You can just go with all the default options, or set the values if you want.
 
-> You can run `npm init` at any point, it'll figure out what packages you've already included.
+> You can run `npm init` at any point; it'll figure out what packages you've already included.
 
 This will create a `package.json` file.
 
-When adding further packages, if you add the `--save` option, npm updates the `package.json` file so it keeps it up to date. i.e.
+When adding further packages, if you add the `--save` option, npm updates the `package.json` file to keep it up to date. For example:
 
 {% highlight text %}
 > npm install PACKAGE_NAME --save
 {% endhighlight %}
 
-When you want to run your app on another machine, you can just copy over your JavaScript and your `package.json` file (without copying all the packages in `node_modules` directory). You can then run `npm install` to restore all the modules in one go.
+When you want to run your app on another machine, you can just copy over your JavaScript and your `package.json` file (without copying all the packages in the `node_modules` directory). You can then run `npm install` to restore all the modules in one go.

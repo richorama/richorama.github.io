@@ -13,21 +13,21 @@ On the call Sergey mentioned that he would like to make the deployment of Orlean
 
 ## Azure SDK Plugins
 
-The Azure SDK has a little known feature, which allows you to 'plug' extra features into your Cloud Services package. 
+The Azure SDK has a little-known feature which allows you to 'plug' extra features into your Cloud Services package.
 
-The Azure SDK uses these plugins to provide Diagnostics, Caching and Remote Desktop etc...
+The Azure SDK uses these plugins to provide Diagnostics, Caching, Remote Desktop, etc.
 
 As a side note, the [Azure Plugin Library](http://richorama.github.io/AzurePluginLibrary/) capitalises on this capability to provide a wide range of plugins you can use to bootstrap your Azure Cloud Service Deployments (such as installing nginx, chocolatey, redis ...).
 
 ## How could an Orleans plugin work?
 
-A plugin could delivery the binaries and configuration, and start the Orleans Silo on a Web or Worker Role.
+A plugin could deliver the binaries and configuration, and start the Orleans silo on a Web or Worker Role.
 
 Your Web/Worker Role code would contain the Grain Interface and Collection assemblies, and the plugin would do the work of starting the Silo correctly.
 
 ## How is the plugin installed?
 
-Plugins are located in a well known directory on the developer's machine, i.e. for the v2.4 of the SDK, this path is used:
+Plugins are located in a well-known directory on the developer's machine. For v2.4 of the SDK, this path is used:
 
 {% highlight text %}
 C:\Program Files\Microsoft SDKs\Azure\.NET SDK\v2.4\bin\plugins
@@ -42,7 +42,7 @@ HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft SDKs\ServiceHosting\v2.4
 There are a few options for delivering the plugin to the developer's machine:
 
 1. Install as part of the Azure SDK
-1. Install as a stand-alone MSI
+1. Install as a standalone MSI
 1. Install as part of the Orleans SDK [`my preference`]
 1. Install using the [Azure Plugin Library](http://richorama.github.io/AzurePluginLibrary/)
 
@@ -54,18 +54,18 @@ It would also contain an `Orleans.csplugin` file which would look something like
 
 {% highlight xml %}
 <?xml version="1.0" ?>
-<RoleModule 
+<RoleModule
   xmlns="http://schemas.microsoft.com/ServiceHosting/2008/10/ServiceDefinition"
   namespace="Microsoft.Orleans">
   <Startup priority="-1">
     <Task commandLine="OrleansHost.exe" taskType="background" />
   </Startup>
   <ConfigurationSettings>
-    <Setting name="DataConnectionString" />  
+    <Setting name="DataConnectionString" />
   </ConfigurationSettings>
   <LocalResources>
     <LocalStorage name="LocalStoreDirectory" cleanOnRoleRecycle="false" />
-  </LocalResources>  
+  </LocalResources>
   <Endpoints>
     <InternalEndpoint name="OrleansSiloEndpoint" protocol="tcp" port="11111" />
     <InternalEndpoint name="OrleansProxyEndpoint" protocol="tcp" port="30000" />
@@ -88,8 +88,8 @@ Once installed on the developer's machine, consuming the plugin is simple.
 
 {% highlight xml %}
 <?xml version="1.0" encoding="utf-8"?>
-<ServiceDefinition name="MyWorkerRole" 
-	xmlns="http://schemas.microsoft.com/ServiceHosting/2008/10/ServiceDefinition" 
+<ServiceDefinition name="MyWorkerRole"
+	xmlns="http://schemas.microsoft.com/ServiceHosting/2008/10/ServiceDefinition"
 	schemaVersion="2014-06.2.4">
   <WorkerRole name="MyWorkerRole" vmsize="Medium">
     <Imports>
@@ -100,13 +100,13 @@ Once installed on the developer's machine, consuming the plugin is simple.
 {% endhighlight %}
 
 * Visual Studio then automatically creates a setting in the `ServiceConfiguration.*.cscfg` files called `Microsoft.Orleans.DataConnectionString`. The developer uses the Visual Studio GUI to pick the storage connection string.
-* Add a `OrleansConfiguration.xml` file to the Worker Role project.
+* Add an `OrleansConfiguration.xml` file to the Worker Role project.
 * Publish.
 
 ## Problems
 
-1. When defining settings in the plugin, they appear as settings in Visual Studio prefixed with the plugin namespace. So in our case the `DataConnectionString` would become `Microsoft.Orleans.DataConnectionString`. Orleans would not recognise the setting, and the silo would fail to start. Some extra logic would be required in Orleans to look for two different settings names.
-1. On the VM, the plugin would be installed in `e:\plugins\Orleans\`, so the Silo would have to scan the `e:\approot\` directory (or `e:\approot\bin\` for a Web Role) to get the grain libraries and the `OrleansConfiguration.XML` file. This would require some extra logic to scan additional paths on startup. (note that the `e:` drive could also be `f:`)
+1. When defining settings in the plugin, they appear as settings in Visual Studio prefixed with the plugin namespace. So, in our case, the `DataConnectionString` would become `Microsoft.Orleans.DataConnectionString`. Orleans would not recognise the setting, and the silo would fail to start. Some extra logic would be required in Orleans to look for two different setting names.
+1. On the VM, the plugin would be installed in `e:\plugins\Orleans\`, so the silo would have to scan the `e:\approot\` directory (or `e:\approot\bin\` for a Web Role) to get the grain libraries and the `OrleansConfiguration.XML` file. This would require some extra logic to scan additional paths on startup. (Note that the `e:` drive could also be `f:`.)
 
 ## Benefits
 
@@ -118,7 +118,7 @@ Once installed on the developer's machine, consuming the plugin is simple.
 
 ## Update
 
-After a twitter exchange with Sergey, I have made some small adjustments to the article. 
+After a Twitter exchange with Sergey, I have made some small adjustments to the article.
 
 * The `OrleansConfiguration.XML` file must be supplied by the developer.
 * A Visual Studio template could further improve the development experience (perhaps this is a better option in the first place?)

@@ -3,13 +3,13 @@
 Published: 2018-08-22  
 Canonical HTML: https://richorama.github.io/2018/08/22/rendering-leaflet-tiles-in-the-browser/
 
-I wrote a fractral viewer using Leaflet.js which renders map tiles in the browser using a pool of service workers.
+I wrote a fractal viewer using Leaflet.js which renders map tiles in the browser using a pool of service workers.
 
 ---
 
 ## TL;DR
 
-I wrote a fractral viewer using Leaflet.js which renders map tiles in the browser using a pool of service workers.
+I wrote a fractal viewer using Leaflet.js which renders map tiles in the browser using a pool of service workers.
 
 You can [view the app](https://richorama.github.io/frac-js/) and [source code](https://github.com/richorama/frac-js).
 
@@ -18,20 +18,20 @@ You can [view the app](https://richorama.github.io/frac-js/) and [source code](h
 
 ## Introduction
 
-I've used [leaflet.js](https://leafletjs.com/) before to render fractals in [Go](https://github.com/richorama/go-mandlebrot) and [C#](https://github.com/richorama/OrleansMandelbrot), but I thought it would be intersting to see if it was possible to render tiles in the browser without any cooperation from a tile server.
+I've used [Leaflet.js](https://leafletjs.com/) before to render fractals in [Go](https://github.com/richorama/go-mandlebrot) and [C#](https://github.com/richorama/OrleansMandelbrot), but I thought it would be interesting to see if it was possible to render tiles in the browser without any cooperation from a tile server.
 
-First of all, what is a fractal? A fractal, such as the Mandlebot or Julia plot, is an image drawn using a mathematical formula. 
+First of all, what is a fractal? A fractal, such as the Mandelbrot or Julia plot, is an image drawn using a mathematical formula.
 The formula takes two coordinates, and runs an iterative function until an exit condition is met. The colour for that pixel then represents the number of iterations that the formula took. If the exit condition is not met, it hits a limit on the maximum number of iterations we want to support, and it's (usually) coloured black.
 
-Fractals have some interesting properies. We can zoom into them and discover more detail, and repeating patterns.
+Fractals have some interesting properties. We can zoom into them and discover more detail and repeating patterns.
 
 Leaflet.js is well suited to exploring fractals, it allows you to browse a 2D surface, and zoom in/out.
 
 ## Attempt 1 - Rendering to a canvas
 
-In my first attempt I create a tile layer, and override the function that gets the url for the tile (`getTileUrl`).
+In my first attempt, I create a tile layer and override the function that gets the URL for the tile (`getTileUrl`).
 
-Rather than supplying a URL to a tile server, I create a canvas, then render the fractal onto that canvas, then 
+Rather than supplying a URL to a tile server, I create a canvas, then render the fractal onto that canvas, then
 convert the canvas to a data url, and set the tile src to that.
 
 {% highlight js %}
@@ -51,9 +51,9 @@ function draw(x, y, z){
     canvas.height = tileSize;
     var ctx = canvas.getContext("2d");
     var imageData = ctx.getImageData(0, 0, tileSize, tileSize);
-        
+
     /* code which draws the fractal on the imageData removed for readability */
-    
+
     ctx.putImageData(imageData, 0, 0);
 
     return canvas.toDataURL();
@@ -62,19 +62,19 @@ function draw(x, y, z){
 
 [Try it out](/images/mandlebrot1.html)
 
-This technique worked, but there was a problem. The fractal calculation is CPU intensive, and it's running on the single UI thread that the browser is also using to render the page. This meant that when leaflet requested tiles, the browser stopped responding to user input, and the app freezes.
+This technique worked, but there was a problem. The fractal calculation is CPU intensive, and it's running on the single UI thread that the browser is also using to render the page. This meant that when Leaflet requested tiles, the browser stopped responding to user input and the app froze.
 
 ## Attempt 2 - Service Worker
 
-To improve the performance we can stand up a Service orker, and render the tile in a different thread, passing the image data back to the UI thread for display.
+To improve the performance, we can stand up a Service Worker and render the tile in a different thread, passing the image data back to the UI thread for display.
 
-Service workers are background processess that run in a separate Javascript event loop (thread). We can communicate between the UI script and the worker using message passing. 
+Service workers are background processes that run in a separate JavaScript event loop (thread). We can communicate between the UI script and the worker using message passing.
 
-In the main JavaScript a redesign is required in the way the tile URL is set, as we now have to render the fractal asynchronously using this message passing, rather then the blocking technique used earlier.
+In the main JavaScript, a redesign is required in the way the tile URL is set, as we now have to render the fractal asynchronously using this message passing, rather than the blocking technique used earlier.
 
-We can do this by overriding `createTile` in the TileLayer. This allows us to control the creation of the tile, and grab a reference to it which we can use later to set the image data once the fractal has been rendered. 
+We can do this by overriding `createTile` in the TileLayer. This allows us to control the creation of the tile, and grab a reference to it which we can use later to set the image data once the fractal has been rendered.
 
-We do this by generating an id, which we pass along with the coordinates to the worker. The worker then passes back the image data with the original id. We then look up the tile and set the data.
+We do this by generating an ID, which we pass along with the coordinates to the worker. The worker then passes back the image data with the original ID. We then look up the tile and set the data.
 
 To create the tile we use some code like this:
 
@@ -97,7 +97,7 @@ L.TileLayer.Mandlebrot = L.TileLayer.extend({
         tile.id = (id++).toString();
         tile.setAttribute('role', 'presentation');
 
-        tiles[tile.id] = tile; // hold a reference to the tile 
+        tiles[tile.id] = tile; // hold a reference to the tile
 
         worker.postMessage({ coords:coords, id:tile.id });
 
@@ -130,7 +130,7 @@ function draw(x, y, z, data){
 }
 {% endhighlight %}
 
-Back in the user interface we receive the message from the worker, retrieve the tile by the id and then set the image source using the canvas to generate the image data uri.
+Back in the user interface, we receive the message from the worker, retrieve the tile by the ID and then set the image source using the canvas to generate the image data URI.
 
 {% highlight js %}
 // index.js
@@ -153,11 +153,11 @@ worker.onmessage = function(event){
 
 On multi-core systems, we could render tiles faster if fractal rendering was distributed across all cores, rather than just a single core which a single Service Worker will consume.
 
-In order to do this we need to maintain queue of requests for work, and then distribute them across a pool of workers.
+In order to do this, we need to maintain a queue of requests for work and then distribute them across a pool of workers.
 
 First of all, how many workers should we generate? To try to reach 'mechanical sympathy' we should probably match the number of worker threads to the CPU count. The `navigator.hardwareConcurrency` property will give you this number.
 
-What's the best way to distribute the work? I decided to use a LIFO (last in first out) queue. This means that the tile most recently asked for will be the next tile to render. As the user navigates around, we may find that we spend time rendering tiles that have since dissapeared off the screen, so LIFO should provide the best user experience.
+What's the best way to distribute the work? I decided to use a LIFO (last in first out) queue. This means that the tile most recently asked for will be the next tile to render. As the user navigates around, we may find that we spend time rendering tiles that have since disappeared from the screen, so LIFO should provide the best user experience.
 
 I attempted to write some generalised work distribution code:
 
@@ -218,7 +218,7 @@ L.TileLayer.Mandlebrot = L.TileLayer.extend({
 
         L.DomEvent.on(tile, 'load', L.Util.bind(this._tileOnLoad, this, done, tile));
         L.DomEvent.on(tile, 'error', L.Util.bind(this._tileOnError, this, done, tile));
-        
+
         if (this.options.crossOrigin) tile.crossOrigin = '';
 
         tile.alt = '';
@@ -240,13 +240,13 @@ L.TileLayer.Mandlebrot = L.TileLayer.extend({
 new L.TileLayer.Mandlebrot().addTo(map);
 {% endhighlight %}
 
-Note that because each worker only processes one message a time, we can refactor the code slightly and use a callback based approach, doing away with the `tiles` object, and just use the tile from within the closure.
+Note that because each worker only processes one message at a time, we can refactor the code slightly and use a callback-based approach, doing away with the `tiles` object and just using the tile from within the closure.
 
-## Attmpt 4 - Ignore removed tiles
+## Attempt 4 - Ignore removed tiles
 
-When navigating around the fractal, it's often the scenario that tiles are requested by Leaflet but by the tile there is a worker ready to process them, they have already disappeared from the screen.
+When navigating around the fractal, tiles are often requested by Leaflet but have already disappeared from the screen by the time a worker is ready to process them.
 
-We'll alter the WorkDistribution to support cancellation. 
+We'll alter the WorkDistribution to support cancellation.
 
 When queueing an item of work we'll return a cancellation function. The queue will then remove cancelled items, and not bother to process them.
 
@@ -271,7 +271,7 @@ const WorkDistribution = function(options){
         if (!nextWorker) return;
 
         var work = queue.pop();
-        
+
         nextWorker.working = true;
         nextWorker.onmessage = function(e){
             nextWorker.working = false;
@@ -293,7 +293,7 @@ const WorkDistribution = function(options){
 }
 {% endhighlight %}
 
-When a tile is removed, the TileLayer gets notified ysing the 'tileunloaded' event.
+When a tile is removed, the TileLayer gets notified using the 'tileunloaded' event.
 
 We can then listen for this event, and call the cancellation function.
 
@@ -333,7 +333,7 @@ L.TileLayer.Mandlebrot = L.TileLayer.extend({
 
 ## Future thoughts
 
-I can't see any further big wins in JavaScript, but I'm curious to see if switching to web assembly could yield a performance boost. Compiled code might be able to perform the fractal calculations quicker than the JavaScript, although there will be a price for interop.
+I can't see any further big wins in JavaScript, but I'm curious to see if switching to WebAssembly could yield a performance boost. Compiled code might be able to perform the fractal calculations more quickly than JavaScript, although there will be a price for interop.
 
 ## Access the Code
 

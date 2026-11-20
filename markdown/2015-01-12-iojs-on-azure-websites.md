@@ -3,7 +3,7 @@
 Published: 2015-01-12  
 Canonical HTML: https://richorama.github.io/2015/01/12/iojs-on-azure-websites/
 
-You can run io.js on Azure Websites easily, by configuring azure to use a custom node version. This blog shows you how.
+You can run io.js on Azure Websites easily by configuring Azure to use a custom Node version. This blog shows you how.
 
 ---
 
@@ -11,7 +11,7 @@ You can run io.js on Azure Websites easily, by configuring azure to use a custom
 
 ## Download the io.js binary
 
-io.js can be downloaded here : [https://iojs.org/download/](https://iojs.org/download/)
+io.js can be downloaded here: [https://iojs.org/download/](https://iojs.org/download/)
 
 You just need the `iojs.exe` file itself which you can get from the nightly builds, for example:
 
@@ -21,17 +21,17 @@ Place this file in a `bin` directory.
 
 ## Configuring Azure
 
-To tell Azure Websitest that you want to use this version of node, rather then the version supplied by Microsoft, add a `iisnode.yml` file, with this line:
+To tell Azure Websites that you want to use this version of Node, rather than the version supplied by Microsoft, add an `iisnode.yml` file with this line:
 
 {% highlight yaml %}
 nodeProcessCommandLine: "D:\home\site\wwwroot\bin\iojs.exe" --harmony
 {% endhighlight %}
 
-> note I've added the `--harmony` flag to enable generators.
+> Note: I've added the `--harmony` flag to enable generators.
 
 ## Create a Web Server
 
-Now just create your node app in the usual way, to start with you could write out the node version over HTTP:
+Now just create your node app in the usual way. To start with, you could write out the Node version over HTTP:
 
 {% highlight js %}
 var http = require('http');
@@ -48,17 +48,17 @@ server.listen(process.env.PORT || 8080);
 {% highlight text %}
 $ git init
 $ git add .
-$ git commit -am "intial commit"
+$ git commit -am "initial commit"
 $ azure site create
 $ git push azure master
 {% endhighlight %}
 
-> Note that your web server will run using this version of node, but npm and other build steps will use the version supplied by Microsoft.
+> Note that your web server will run using this version of Node, but npm and other build steps will use the version supplied by Microsoft.
 
 ## Next steps
 
-To make it easy, I have publised an [example project](https://github.com/richorama/iojs-azure) on GitHub.
+To make it easy, I have published an [example project](https://github.com/richorama/iojs-azure) on GitHub.
 
-To make it even easier, I've add the '[Deploy to Azure](azure.microsoft.com/blog/2014/11/13/deploy-to-azure-button-for-azure-websites-2/)' button, to get you going really quickly.
+To make it even easier, I've added the '[Deploy to Azure](azure.microsoft.com/blog/2014/11/13/deploy-to-azure-button-for-azure-websites-2/)' button to get you going really quickly.
 
 [![Deploy to Azure](http://azuredeploy.net/deploybutton.png)](https://azuredeploy.net/?repository=https://github.com/richorama/iojs-azure)

@@ -19,7 +19,7 @@ I got quite a few responses, with people joking that it was all good, or all bad
 I've spent some more time thinking about this, so I thought I would jot some ideas down.
 
 But first of all, I have nothing against F#, I'm trying to learn it because it looks like a powerful language, and it
-has an active and friendly community. Please don't take anything here as a criticism against F#.
+has an active and friendly community. Please don't take anything here as criticism of F#.
 
 ## JavaScript
 
@@ -36,8 +36,8 @@ It leaves the other bits for an appendix.
 ## Why is less more?
 
 I find learning hard. It takes time (I don't have much free time) and it takes effort (I don't have much of that either).
-When learning a language I don't want to know all of it, I want to know the pieces that I need. But it's difficult to
-know what you need until you know the language. Which is why Crockford's book is so great, he's made those
+When learning a language, I don't want to know all of it; I want to know the pieces that I need. But it's difficult to
+know what you need until you know the language. That's why Crockford's book is so great: he's made those
 decisions (mistakes) for you, and he made the right decisions.
 
 ## What about F#?
@@ -71,7 +71,7 @@ __`Essential`__ - features that you must have to write a program.
 
 __`Advanced`__ - features that you don't need, but will make your program more efficient/elegant/maintainable.
 
-__`Occasional`__ - features that are seldom required, and it's OK to google when you need to use.
+__`Occasional`__ - features that are seldom required, and it's OK to Google when you need to use them.
 
 __`Avoid`__ - features which you shouldn't use, just forget they exist.
 
@@ -82,7 +82,7 @@ To help illustrate what I mean, I'll classify some C# keywords:
 _Yes [C# has `goto`](https://msdn.microsoft.com/en-gb/library/13940fs2.aspx) ;¬)_
 
 People might disagree on some of the finer points about where keywords might sit,
-but I don't think many people would argue that `goto` is essential, and you should avoid `namespace`.
+but I don't think many people would argue that `goto` is essential or that you should avoid `namespace`.
 
 As a language evolves you can expect these classifications to change. When new features arrive, they might displace older
 features, and relegate them to 'Occasional' or 'Avoid'. We do this to maintain backwards compatibility (although languages
@@ -99,7 +99,7 @@ use a sequence in preference to a list?
 
 ## In conclusion
 
-This is why I would like a book that can take someone's experience with the language and records it in a way that
+This is why I would like a book that can take someone's experience with the language and record it in a way that
 makes it easier for me to learn. Just like Crockford did.
 Perhaps it starts with the 'Essentials', and finishes with the 'Advanced'.
-I'll just google the 'Occasional' stuff, and please leave out the 'Avoid' stuff, thanks!
+I'll just Google the 'Occasional' stuff, and please leave out the 'Avoid' stuff, thanks!

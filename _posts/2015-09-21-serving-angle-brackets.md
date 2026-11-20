@@ -2,20 +2,20 @@
 layout:     post
 title:      Serving Angle Brackets
 date:       2015-09-21 14:51:00
-summary:    In this series of blog posts, we're looking at how to set up a simple web app in node. In this post we're going to put the plumbing in for serving html, both static and dynamic pages.
+summary:    In this series of blog posts, we're looking at how to set up a simple web app in node. In this post we're going to put the plumbing in for serving HTML, both static and dynamic pages.
 ---
 
 In this series of blog posts, we're looking at how to set up a simple web app in node.
 
-In the [previous installment](http://richorama.github.io/2015/09/18/node-and-express-from-scratch/) we got the basic set up running. In this post we're going to put the plumbing in for serving html, both static and dynamic pages.
+In the [previous instalment](http://richorama.github.io/2015/09/18/node-and-express-from-scratch/) we got the basic setup running. In this post we're going to put the plumbing in for serving HTML, both static and dynamic pages.
 
 ## Serving static files
 
-We could serve static files using express to match on a given path like this `app.get('/filename', ...)` and returning the file in the response. However, this gets quite tedious. A much easier approach is to set up some middleware to handle static files.
+We could serve static files using Express to match a given path like this, `app.get('/filename', ...)`, and return the file in the response. However, this gets quite tedious. A much easier approach is to set up some middleware to handle static files.
 
 Hold on, what's middleware?
 
-When express processes an incoming HTTP request, you can register your own code to run as part of this pipeline. Middleware is the opportunity to hook into all incoming requests, or just requests to a specific path. For example, you could register some middleware to ensure that requests are authenticated, or to decode specific content types.
+When Express processes an incoming HTTP request, you can register your own code to run as part of this pipeline. Middleware is the opportunity to hook into all incoming requests, or just requests to a specific path. For example, you could register some middleware to ensure that requests are authenticated, or to decode specific content types.
 
 We'll register some middleware which will intercept requests matching the name of a static file and serve it for us.
 
@@ -34,9 +34,9 @@ Let's unpack this line of code:
 1. `express.static` is the middleware which serves static files.
 1. `app.use` registers middleware for every request.
 
-So this line instructs the express app to serve static files from the 'public' directory. 
+So this line instructs the express app to serve static files from the 'public' directory.
 
-Express is sensitive to the order middleware is registered, you need to add it above any of your routes, but after the app is created. 
+Express is sensitive to the order in which middleware is registered; you need to add it above any of your routes, but after the app is created.
 
 Your `server.js` should now look like this:
 
@@ -46,7 +46,7 @@ var path = require('path');
 // load the express package
 var express = require('express');
 
-// create an express application 
+// create an express application
 var app = express();
 
 // register middleware to serve static pages
@@ -60,7 +60,7 @@ app.get('/', function(req, res){
 app.listen(8080);
 {% endhighlight %}
 
-Now, lets create a `public` folder:
+Now, let's create a `public` folder:
 
 {% highlight text %}
 > mkdir public
@@ -74,13 +74,13 @@ This allows you to serve static assets from your node app, without your applicat
 
 ## Server-side templating
 
-We don't want to just serve static file with node, we want to use some logic to create dynamic content.
+We don't want to just serve static files with node; we want to use some logic to create dynamic content.
 
-My preference is to use [mustache templates](https://mustache.github.io/) for converting data into html. So let's plug mustache in.
+My preference is to use [Mustache templates](https://mustache.github.io/) for converting data into HTML. So let's plug Mustache in.
 
 [Hogan.js](https://github.com/twitter/hogan.js/) is a JavaScript implementation of Mustache, and [hogan-express](https://github.com/vol4ok/hogan-express) allows you to easily hook it up to express.
 
-Install the module using npm: 
+Install the module using npm:
 
 {% highlight text %}
 > npm install hogan-express --save
@@ -99,12 +99,12 @@ These lines can be placed immediately above the `app.use` we wrote earlier for t
 
 Let's unpack this code line by line:
 
-1. `app.engine` registers a templating engine. Here we pass in the 'hogan-express' module, and register it as the templating engine for html.
+1. `app.engine` registers a templating engine. Here we pass in the 'hogan-express' module and register it as the templating engine for HTML.
 1. `app.set` sets an application setting. First we set the `views` setting, which is the directory where the views are stored. We use the `path` module again to refer to a sub-directory called `views`.
-1. We set the default view engine to be html (which refers to the one we registered on the first line).
-1. Finally the `layout` variable is the name of the view which is used as the template.
+1. We set the default view engine to be HTML (which refers to the one we registered on the first line).
+1. Finally, the `layout` variable is the name of the view which is used as the template.
 
-Now let's create a directory for our views;
+Now let's create a directory for our views:
 
 {% highlight text %}
 > mkdir views
@@ -127,7 +127,7 @@ We can add a `layout.html` file to this directory, which will contain our templa
 </html>
 {% endhighlight  %}
 
-_I have had to put spaces between my curly braces, as jekyll got upset when it saw multiple curly braces next to each other. Please remove these spaces in your views_
+_I have had to put spaces between my curly braces, as Jekyll got upset when it saw multiple curly braces next to each other. Please remove these spaces in your views._
 
 > Note that we're referring to the bootstrap stylesheet hosted on a [CDN](http://www.bootstrapcdn.com/).
 
@@ -155,7 +155,7 @@ app.get('/', function(req, res){
 
 Let's unpack the code:
 
-1. We create a new data object (which is initialised with the current time), and sets a `time` property on a `res.locals` variable. `res.locals` allows you to pass data into the view. 
+1. We create a new date object (which is initialised with the current time) and set it as the `time` property on the `res.locals` variable. `res.locals` allows you to pass data into the view.
 1. We also use `res.locals` to set the title of the page, which is in the `layout.html` template.
 1. Finally we tell express to render the response with the `time` template.
 
@@ -167,7 +167,7 @@ var path = require('path');
 // load the express package
 var express = require('express');
 
-// create an express application 
+// create an express application
 var app = express();
 
 // set up hogan for rendering views
@@ -191,6 +191,6 @@ app.listen(8080);
 
 That's it!
 
-We could of course listen to more paths, and create more views. 
+We could, of course, listen on more paths and create more views.
 
-Next we'll look at reading and writing to a database - the node way!
+Next we'll look at reading from and writing to a database—the node way!

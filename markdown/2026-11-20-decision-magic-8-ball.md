@@ -3,7 +3,7 @@
 Published: 2026-11-20  
 Canonical HTML: https://richorama.github.io/2026/11/20/decision-magic-8-ball/
 
-A tiny Python Magic 8 Ball is an excuse to try Microsoft-Decision-1.1, and explore when a fast, inexpensive decision model is a better fit than generating another paragraph of text.
+A tiny Python Magic 8 Ball is an excuse to try Microsoft-Decision-1.1 and explore when a fast, inexpensive decision model is a better fit than generating another paragraph of text.
 
 ---
 

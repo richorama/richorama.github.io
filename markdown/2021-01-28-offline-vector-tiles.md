@@ -16,14 +16,14 @@ Most map providers are online-only, and some permit temporary download as a cach
 In my case the whole dataset needed to be downloaded in advance, as the device I'm working
 with will not be connected to the internet.
 
-I decided on the [map tiler](https://data.maptiler.com/downloads/planet/) datasets,
-they provide various extracts of open street map, as vector tiles, and satellite imagery as well.
+I decided on the [MapTiler](https://data.maptiler.com/downloads/planet/) datasets.
+They provide various extracts of OpenStreetMap as vector tiles, as well as satellite imagery.
 
-The data provided as a single 'mbtiles' file. This is actually a SQLite database, containing
-vector or raster tiles of your selected region, and also a high level layer of the entire world.
+The data is provided as a single 'MBTiles' file. This is actually a SQLite database containing
+vector or raster tiles of your selected region, and also a high-level layer of the entire world.
 
-Map tiler provide [instructions](https://www.maptiler.com/news/2018/04/maps-with-docker/) and
-a [docker image](https://hub.docker.com/r/klokantech/openmaptiles-server/) for serving the tiles.
+MapTiler provides [instructions](https://www.maptiler.com/news/2018/04/maps-with-docker/) and
+a [Docker image](https://hub.docker.com/r/klokantech/openmaptiles-server/) for serving the tiles.
 This will convert the vector tiles into PNG raster images.
 
 I didn't want to go with this solution, my hardware is highly constrained (a Raspberry Pi) so
@@ -31,17 +31,17 @@ serving raw vector tiles and rendering them in the browser on-the-fly is prefera
 provides a better user experience.
 
 Whilst I say I'm offline, to clarify this is a web application (browser application and web
-node.js web server) which is not connected to the internet.
+Node.js server) which is not connected to the internet.
 
 # Serving MBTiles
 
-I have a node.js TypeScript application running on my device already. So the first task
-is to provide an endpoint that will serve vector tiles with express.
+I have a Node.js TypeScript application running on my device already. So the first task
+is to provide an endpoint that will serve vector tiles with Express.
 
 The [@mapbox/mbtiles](https://www.npmjs.com/package/@mapbox/mbtiles) package will open the
-mbtiles file and retrieve the vector tiles. So this just needs connecting to the http request.
+MBTiles file and retrieve the vector tiles. So this just needs connecting to the HTTP request.
 
-I wrote a simple module which wraps `@mapbox/mbtiles`. It open the mbtiles file and returns a function
+I wrote a simple module which wraps `@mapbox/mbtiles`. It opens the MBTiles file and returns a function
 to retrieve a tile using promises:
 
 {% highlight ts %}
@@ -84,12 +84,12 @@ const openVectorTiles = (file: string) => {
 export default openVectorTiles
 {% endhighlight %}
 
-You can then connect this to express like so:
+You can then connect this to Express like so:
 
 {% highlight ts %}
 import openVectorTiles, { ITileGetter } from './tiles/index'
 
-// you should wait until you open this file before opening the http port
+// you should wait until you open this file before opening the HTTP port
 const vectorTiles = await openVectorTiles('./vector-tiles.mbtiles')
 
 // express initialisation omitted
@@ -111,7 +111,7 @@ app.get('/tile/:z/:x/:y', async (req, res) => {
 
 Note that an error is thrown when a tile doesn't exist, which is why we return a 404 in this case.
 
-This code will serve any kind of mbtiles file, regardless of whether it contains raster
+This code will serve any kind of MBTiles file, regardless of whether it contains raster
 or vector tiles.
 
 # Rendering Raster Tiles
@@ -144,7 +144,7 @@ const map = new Map({
 Vector tiles require some hackery. Vector tiles contain just vector data, so they need to be
 rendered in the browser. OpenLayers can do this rendering, but it needs configuration to tell
 it how different features in the vector tile should be drawn. i.e. what colours, line thicknesses,
-fills etc... should be used.
+fills, etc. should be used.
 
 This is taken care of in the [ol-mapbox-style package](https://www.npmjs.com/package/ol-mapbox-style).
 This package gives you a function which will return you a map, preconfigured with your vector layer
@@ -163,21 +163,21 @@ olms('map', `/styles.json`)
   })
 {% endhighlight %}
 
-I don't particularly like this approach, but it seems it's the best we can do. 
+I don't particularly like this approach, but it seems it's the best we can do.
 
 The `styles.json` file is loaded at runtime, and contains the styling information for the map.
-Several versions of these file can be downloaded from the map tiler website (once you have an account)
+Several versions of these files can be downloaded from the MapTiler website (once you have an account),
 but I couldn't get these to work.
 
 I figured out the files I needed from reverse engineering one of the example maps. I'll save
-you this inconvencience with this zip file, which contains the styles.json file for the 'bright'
+you this inconvenience with this zip file, which contains the styles.json file for the 'bright'
 map scheme, and the associated assets.
 
 [styles.zip](/files/styles.zip)
 
 # Summary
 
-Offline mapping is not a mainstream usecase, but it can be done. Raster maps stored in an
-mbtiles file is a convenient way to serve and render maps. Using vector tiles rendered in the
+Offline mapping is not a mainstream use case, but it can be done. Raster maps stored in an
+MBTiles file are a convenient way to serve and render maps. Using vector tiles rendered in the
 browser requires a bit more hackery, and I hope better support will one day be provided in
 OpenLayers to make this easier.

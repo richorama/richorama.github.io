@@ -1,14 +1,14 @@
 ---
 layout:     post
-title:      Farewell Wordpress
+title:      Farewell WordPress
 date:       2014-12-10 15:41:00
-summary:    I have moved my blog to GitHub 
+summary:    I have moved my blog to GitHub
 categories: blog
 ---
 
 I have moved my blog to GitHub.
 
-I'm fed up with wordpress, and prefer the simplicity of Jekyll and git, using GitHub pages for hosting.
+I'm fed up with WordPress, and prefer the simplicity of Jekyll and Git, using GitHub Pages for hosting.
 
 The code highlighting is also more pleasant (and supports Julia!).
 

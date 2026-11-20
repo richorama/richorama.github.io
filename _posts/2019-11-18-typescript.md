@@ -5,15 +5,15 @@ date: 2019-11-18 09:00:00
 summary: On a couple of recent projects at work I've been forced to really use TypeScript. I've emerged from this experience loving the language. I'll attempt to show you what I've discovered.
 ---
 
-I started to take JavaScript seriously in 2012 with node.js. It offered a nice module system, a rich package ecosystem and a fast startup/development cycle.
-However the most compelling thing about JavaScript was that it took me out of the .NET world, including the painfully slow Visual Studio
+I started to take JavaScript seriously in 2012 with Node.js. It offered a nice module system, a rich package ecosystem and a fast startup/development cycle.
+However, the most compelling thing about JavaScript was that it took me out of the .NET world, including the painfully slow Visual Studio
 and the cumbersome static type system of C#. JS gave me a refreshing new dynamic world. It felt really flexible, the language felt more expressive and I
 felt happier.
 
-Fast forward 7 years and I still love JavaScript. It must be said that .NET has changed in the meantime and dotnet core has definitely made C# a nicer place to work.
+Fast forward seven years and I still love JavaScript. It must be said that .NET has changed in the meantime and .NET Core has definitely made C# a nicer place to work.
 
 During these last few years I've kept bumping into TypeScript. I've always tried to avoid it. It looked like an attempt to convert JS back into C#,
-not that I hate C#, but I just wanted to develop somewhere different. JavaScript felt like a 'cool hipster language', TypeScript looked like a 'corporate' finish on it.
+not that I hate C#, but I just wanted to develop somewhere different. JavaScript felt like a 'cool hipster language'; TypeScript looked like a 'corporate' take on it.
 
 On a couple of recent projects at work I've been forced to really use TypeScript. I've emerged from this experience loving the language.
 
@@ -47,20 +47,20 @@ function sayHello(name: string) {
 const sayHello = (name: string) => `Hello ${name}`
 {% endhighlight %}
 
-Compare to JS, the only extra overhead here is the `: string` annotation.
+Compared with JS, the only extra overhead here is the `: string` annotation.
 
 C# could learn from this kind of type inference.
 
-## 3. You can auto generate TypeScript classes from C#
+## 3. You can auto-generate TypeScript classes from C#
 
-I've made good use of the CsToTs package to auto generate TypeScript classes from C# classes.
+I've made good use of the CsToTs package to auto-generate TypeScript classes from C# classes.
 
 [https://www.nuget.org/packages/CsToTs/](https://www.nuget.org/packages/CsToTs/)
 
 [https://github.com/DogusTeknoloji/cs-to-ts](https://github.com/DogusTeknoloji/cs-to-ts)
 
-When dealing with an HTTP API written in C#, the chances are that a good number of the classes in your
-front end code will be returned by the API. Being able to auto generate these saves development time and
+When dealing with an HTTP API written in C#, the chances are a good number of the classes in your
+front-end code will be returned by the API. Being able to auto-generate these saves development time and
 reduces the chance of TS classes being out of step with their C# counterparts.
 
 ## 4. TS works nicely with React
@@ -88,7 +88,7 @@ const ExampleComponent = class extends React.Component<IProps, IState> {
 {% endhighlight %}
 
 A stupid example, but I'm attempting to show that there's a bit of overhead with having to specify what your props and state are,
-but very little else. The benefit here is that you then get intellisense on your state and props which is really nice. So many
+but very little else. The benefit here is that you then get IntelliSense on your state and props, which is really nice. So many
 times when working on React components I have to flick back and forth to remind myself what the props are when using a component.
 
 Now VSCode will tell me, and in fact complain when I get it wrong.
@@ -125,13 +125,13 @@ I won't go into all the details, but union types, nullable types, and string enu
 
 ## 8. Enabling VSCode
 
-One of the greatest advantages is that the type information gives VSCode much more to work on. It allows intellisense to provide
+One of the greatest advantages is that the type information gives VSCode much more to work with. It allows IntelliSense to provide
 much more support which saves a lot of time, both in terms of going and figuring out the names of variables/properties, and in
 terms of catching bugs at the time of writing/compilation.
 
 # Conclusion
 
 I honestly believe that the extra learning required to use TypeScript, and the overhead in terms of keystrokes to annotate the types
-is quickly regained by the productivity boost and reduced bugfixing.
+is quickly regained by the productivity boost and reduced bug fixing.
 
-If you're struggling with maintaining a large JavaScript codebase take a look at TypeScript. It's not that bad.
+If you're struggling with maintaining a large JavaScript codebase, take a look at TypeScript. It's not that bad.

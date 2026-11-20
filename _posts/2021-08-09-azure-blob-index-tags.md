@@ -37,13 +37,13 @@ The tags are indexed, and you can use them to query blobs in your storage accoun
 
 Index Tags have some interesting features:
 
-* Maximum to 10 tags per blob.
+* Maximum of 10 tags per blob.
 * Maximum of 768 bytes per tag.
 * Maximum of 5000 results per page when querying.
-* Tags have eventual-consistency (other blob operations have immediate consistency).
+* Tags have eventual consistency (other blob operations have immediate consistency).
 * Tags are exposed in the Portal, including the ability to search for blobs.
-* All blob types are supports (page, block and append).
-* By default searches span all containers in the storage account.
+* All blob types are supported (page, block and append).
+* By default, searches span all containers in the storage account.
 * Tags are case-sensitive.
 * You can use tags to move blobs to cooler storage tiers.
 * Tags are lexicographically sorted (sorted by string value, not numerical).
@@ -68,7 +68,7 @@ The supported equality operators are: `=  >  >=  <  <=`
 
 There are some constraints on querying:
 
-* Queries than include a range condition (such as `"Age" > '10'`) can
+* Queries that include a range condition (such as `"Age" > '10'`) can
   only apply range constraints to a single tag.
 
   This is an __invalid__ query: `"Age" > '10' AND "Length" < '200'`
@@ -88,7 +88,7 @@ Set index tags using `BlobUploadOptions`.
 
 {% highlight c# %}
 // get a reference to the blob
-var blob = new BlobServiceClient("XXX");
+var blob = new BlobServiceClient("XXX")
   .GetBlobContainerClient("animals")
   .GetBlockBlobClient("panda");
 
@@ -127,7 +127,7 @@ return blobs;
 
 # Questions
 
-I haven't tried large volumes of data, and there are few unanswered questions:
+I haven't tried large volumes of data, and there are a few unanswered questions:
 
 * How do the query times change when the data volume rises?
 * How does the time to consistency change when the index sizes increase?
@@ -136,7 +136,7 @@ I haven't tried large volumes of data, and there are few unanswered questions:
 # Conclusion
 
 Index Tags look like a useful feature, to make it easier to build software using
-Azure Blob Storage as an underlying datastore.
+Azure Blob Storage as an underlying data store.
 
 Whilst there are some constraints
 with Index Tags, discussed in this post, the added querying capability is

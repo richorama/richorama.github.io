@@ -21,9 +21,9 @@ Over several hours, I worked with GitHub Copilot in an unusual collaboration.
 
 I brought the original, overambitious guiding question:
 
-> ok, let's think about some theories for finding a theory of everything that unites quantum mechanics and particle physics. We need an approach that tries some new marths, new ideas, and is based on all current observations and data. Make a plan (PLAN.MD) on how we're going to solve this.
+> ok, let's think about some theories for finding a theory of everything that unites quantum mechanics and particle physics. We need an approach that tries some new maths, new ideas, and is based on all current observations and data. Make a plan (PLAN.MD) on how we're going to solve this.
 
-The project has since been deliberately down-scoped: the current claim is a Standard Model parameter framework, not a completed theory of everything.
+The project has since been deliberately scaled back: the current claim is a Standard Model parameter framework, not a completed theory of everything.
 
 The AI brought the ability to rapidly compute, cross-check against experimental data, explore algebraic identities, spot errors in derivations, and maintain consistency across a growing web of interconnected predictions.
 
@@ -128,7 +128,7 @@ In the CHO framework, *three* is structural — but the honest status is sharper
 
 **2. The route that survives.** Read the three generations instead as the three primitive idempotents of a Jordan frame in the exceptional Jordan algebra J₃(𝕆). The S₃ permuting them is *inner* — it lives inside the connected automorphism group F₄ — so it carries each idempotent to a congruent copy carrying the *same* self-conjugate spinor, and the obstruction above cannot even be posed. This makes the **count** (three) and the **chirality** (all alike) obstruction-free. What it does *not* yet deliver is the mass spectrum: the precise map from idempotents to fermion content remains an open bridge.
 
-**3. Why not a fourth.** You can build a 3×3 Hermitian matrix algebra over the octonions (J₃(𝕆), dimension 27), but 4×4 provably fails — the identity that makes the Jordan structure work breaks down past 3×3 — and one further Cayley–Dickson step beyond the octonions produces the 16-dimensional "sedenions," which contain zero divisors. The algebra has no room for a fourth like-chirality family.
+**3. Why not a fourth.** You can build a 3×3 Hermitian matrix algebra over the octonions (J₃(𝕆), dimension 27), but the 4×4 construction provably fails — the identity that makes the Jordan structure work breaks down past 3×3 — and one further Cayley–Dickson step beyond the octonions produces the 16-dimensional "sedenions," which contain zero divisors. The algebra has no room for a fourth like-chirality family.
 
 So: the **count and chirality** of three generations rest on solid algebra (stated as standalone theorems, decoupled from any physics, in the project's Jordan-theorems note); the **spectrum** — why these three carry the masses they do — is still an open derivation, not a settled result.
 
@@ -140,7 +140,7 @@ The algebra doesn't just explain *what* exists — it *calculates* the propertie
 
 ### A single parameter controls everything
 
-The framework is organized around one key bridge target from the algebra:
+The framework is organised around one key bridge target from the algebra:
 
 $$\varepsilon_0^2 = \frac{\pi}{432} = \frac{\pi}{16 \times 27}$$
 
@@ -261,7 +261,7 @@ Via the see-saw mechanism, this gives:
 - Normal mass ordering (m₁ < m₂ < m₃)
 - Sum of neutrino masses Σmᵢ ≈ 60 meV (frozen band 57–62 meV) — testable by the Euclid satellite
 
-The large neutrino mixing angles (unlike the small CKM angles) are modeled by residual TBM symmetries in the Majorana sector, with broken-triality corrections from ε₀ bringing all three angles to sub-percent agreement with experiment. The exact residual symmetry still needs the operator-level derivation.
+The large neutrino mixing angles (unlike the small CKM angles) are modelled by residual TBM symmetries in the Majorana sector, with broken-triality corrections from ε₀ bringing all three angles to sub-percent agreement with experiment. The exact residual symmetry still needs the operator-level derivation.
 
 ---
 
@@ -309,7 +309,7 @@ This is a framework with intriguing initial results, not a finished theory:
 - The **gravitational sector** is explicitly out of scope for the present framework. There is a kinematic internal metric from octonionic non-associativity, but no 4D Lorentzian metric, Einstein equation, or Newton constant.
 - The numerical relations are mostly **tree level** (lowest order). The 0.1–6% discrepancies should shrink when 1-loop corrections are computed from within the framework. This work hasn't been done yet.
 - The **dark matter story** is more "what it isn't" than "what it is." The algebraic-defect picture needs quantitative development.
-- The **m_e prediction** (electron mass from 1st-gen formula) has the largest error at ~6%, suggesting the lepton NNI factor needs refinement or a proper loop calculation.
+- The **m_e prediction** (electron mass from the first-generation formula) has the largest error at ~6%, suggesting the lepton NNI factor needs refinement or a proper loop calculation.
 
 ---
 

@@ -24,8 +24,8 @@ I'm concentrating on comparing the virtual actor feature of Service Fabric and O
 wouldn't be fair. Akka.NET, for example, is an implementation of the Actor framework, but has a different design to the 'Virtual Actor'
 concept.
 
-Please note that Service Fabric is a more broad offering than Orleans. It offers replicated storage and service hosting (for example),
-with the actors being just one aspect. I'm limiting my comparison between the actor implementations, and not a full feature comparison.
+Please note that Service Fabric is a broader offering than Orleans. It offers replicated storage and service hosting (for example),
+with the actors being just one aspect. I'm limiting my comparison to the actor implementations, rather than making a full feature comparison.
 
 Please also note that in Orleans, Actors are called 'grains'.
 
@@ -51,7 +51,7 @@ tr:nth-child(even) {
         <th>Source Code</th>
         <td>Open Source</td>
         <td>Open Source</td>
-    </tr>    
+    </tr>
 
     <tr>
         <th>Partition Tolerance (CAP)</th>
@@ -86,14 +86,14 @@ tr:nth-child(even) {
 
     <tr>
         <th>Persisting State</th>
-        <td>A grain can use a POCO class to serialize state to an underling provider model. Providers include table storage, blob storage and SQL</td>
+        <td>A grain can use a POCO class to serialise state to an underlying provider model. Providers include table storage, blob storage and SQL.</td>
         <td>An actor has a state dictionary, keys can be loaded and persisted as required. Values must be annotated with the Data Contract serialization attributes. State is stored in local replicated storage. A provider model allows persistence in alternative stores.</td>
     </tr>
 
     <tr>
         <th>Pub/Sub Messaging</th>
-        <td>Grain observers allow pub sub messaging between actors and actors, and actors and clients.</td>
-        <td>Actor events allow pub sub messaging between actors and clients.</td>
+        <td>Grain observers allow pub/sub messaging between actors, and between actors and clients.</td>
+        <td>Actor events allow pub/sub messaging between actors and clients.</td>
     </tr>
 
     <tr>
@@ -125,13 +125,13 @@ tr:nth-child(even) {
     <tr>
         <th>Reentrancy</th>
         <td>Full reentrancy is supported. Grains are not reentrant by default.</td>
-        <td>Reentrancy is only enabled within a callchain. This can be disabled.</td>
+        <td>Reentrancy is only enabled within a call chain. This can be disabled.</td>
     </tr>
 
     <tr>
         <th>Hosting</th>
-        <td>Orleans is a library which can be hosted by any .NET 4.5.1 process, including on-premises, Worker Roles in Azure and Service Fabric. It also comes with a host executable to run directly on Windows. Orleans 2.0 can be hosted by a .NET Core proces on Linux or Windows.</td>
-        <td>Service Fabric Actors can run on Windows or Azure. Service Fabric can run on Linux, but the Actors must be witten in Java.</td>
+        <td>Orleans is a library which can be hosted by any .NET 4.5.1 process, including on-premises, Worker Roles in Azure and Service Fabric. It also comes with a host executable to run directly on Windows. Orleans 2.0 can be hosted by a .NET Core process on Linux or Windows.</td>
+        <td>Service Fabric Actors can run on Windows or Azure. Service Fabric can run on Linux, but the Actors must be written in Java.</td>
     </tr>
 
 </table>

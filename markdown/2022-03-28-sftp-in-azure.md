@@ -15,11 +15,11 @@ It supports username and password authentication, but doesn't have encrypted tra
 SFTP (or Secure Shell File Transfer Protocol) is a protocol for exchanging files between a client and server securely. It's part of the SSH
 protocol and a modern version of FTP. It is not compatible with the FTP protocol.
 
-This blob post is an overview of using SFTP.
+This blog post is an overview of using SFTP.
 
 # Installing SFTP to Blob
 
-Azure Blob Storage now provides the ability to connect to a Container using SFTP. At the time of writing this is in a public preview.
+Azure Blob Storage now provides the ability to connect to a container using SFTP. At the time of writing, this is in public preview.
 
 You must first enable this feature in your subscription. You can use this command on the Azure CLI:
 
@@ -51,7 +51,7 @@ When creating a user you can either specify an SSH password, or use a public key
 
 ![](/images/add-ssh-user.png)
 
-You can then select which containers than can access, and what that level of access should be. You can also choose a 'Home directory', which is the default directory for that user.
+You can then select which containers they can access, and what their level of access should be. You can also choose a 'Home directory', which is the default directory for that user.
 
 ![](/images/add-ssh-container.png)
 
@@ -60,7 +60,7 @@ You can then select which containers than can access, and what that level of acc
 Uploading a blob could be the first stage in a workflow. You can use a new blob upload
 to trigger a function or a logic app which may process the data in the file, and call other systems. Once completed it could then delete the blob if required.
 
-This example will then post that image to a slack channel using a web hook. 
+This example will then post that image to a Slack channel using a webhook.
 
 ![](/images/sftp-logic-app.png)
 
@@ -69,7 +69,7 @@ This example will then post that image to a slack channel using a web hook.
 
 To connect to the SFTP account, you'll need to connect with credentials in this format:
 
-Username: `STORAGE_ACCOUNT.CONTAINER.USER` 
+Username: `STORAGE_ACCOUNT.CONTAINER.USER`
 
 Server: `STORAGE_ACCOUNT.blob.core.windows.net`
 
@@ -77,7 +77,7 @@ Server: `STORAGE_ACCOUNT.blob.core.windows.net`
 $ sftp STORAGE_ACCOUNT.CONTAINER.USER@STORAGE_ACCOUNT.blob.core.windows.net
 {% endhighlight %}
 
-From there you can can `get` and `put` files.
+From there you can `get` and `put` files.
 
 In full:
 
@@ -94,7 +94,7 @@ Alternatively [FileZilla](https://filezilla-project.org/) supports SFTP.
 
 # The Result
 
-In this example the image gets posted to a slack channel, but
+In this example, the image gets posted to a Slack channel.
 
 ![](/images/slack.png)
 
@@ -104,4 +104,4 @@ For integrations that require SFTP to upload/download files, the Azure Blob Stor
 
 # Further Reading
 
-* [Connect to Azure Blob Storage by using the SSH File Transfer Protocol](ttps://docs.microsoft.com/en-us/azure/storage/blobs/secure-file-transfer-protocol-support-how-to)
+* [Connect to Azure Blob Storage by using the SSH File Transfer Protocol](https://docs.microsoft.com/en-us/azure/storage/blobs/secure-file-transfer-protocol-support-how-to)

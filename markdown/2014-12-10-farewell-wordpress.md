@@ -1,4 +1,4 @@
-# Farewell Wordpress
+# Farewell WordPress
 
 Published: 2014-12-10  
 Canonical HTML: https://richorama.github.io/blog/2014/12/10/farewell-wordpress/
@@ -9,7 +9,7 @@ I have moved my blog to GitHub
 
 I have moved my blog to GitHub.
 
-I'm fed up with wordpress, and prefer the simplicity of Jekyll and git, using GitHub pages for hosting.
+I'm fed up with WordPress, and prefer the simplicity of Jekyll and Git, using GitHub Pages for hosting.
 
 The code highlighting is also more pleasant (and supports Julia!).
 

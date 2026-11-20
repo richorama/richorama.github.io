@@ -9,14 +9,14 @@ summary: I bought a £50 security camera off Amazon to improve security at our h
 
 I bought a £50 security camera off Amazon to improve security at our home.
 
-For a low cost unit it's fairly capable, it works at night thanks to an array of IR LEDs, and the 
+For a low-cost unit, it's fairly capable. It works at night thanks to an array of IR LEDs, and the
 companion software allows you to control/view the feed from your phone, even outside your home
 network (which makes me slightly worried!).
 
 It supports recording a video feed to a micro SD card, but I couldn't actually prise the
 unit open to install one.
 
-You can set a region of the image that you want to the camera to monitor. If it detects movement above a
+You can set a region of the image that you want the camera to monitor. If it detects movement above a
 defined threshold it can alert you.
 
 The camera can email you (couldn't get that to work) or send you a push
@@ -30,7 +30,7 @@ I set up a Raspberry Pi as an FTP server and started collecting images.
 
 There are several [how-tos for this on the web](https://www.raspberrypi.org/documentation/remote-access/ftp.md).
 
-This is a great start, but my Pi will quickly fill up with pictures of my driveway, we should upload these images to the cloud.
+This is a great start, but my Pi will quickly fill up with pictures of my driveway, so we should upload these images to the cloud.
 
 ## Azure Blob Storage
 
@@ -65,16 +65,16 @@ const processFile = async (file: string) => {
 }
 {% endhighlight %}
 
-This was highly unreliable. The linux file system raises multiple events for file writes, and my code would pick
+This was highly unreliable. The Linux file system raises multiple events for file writes, and my code would pick
 up partially written files, despite numerous attempts to add delays and debounce code.
 
 ## ONVIF
 
-[ONVIF](https://www.onvif.org/) is an industry forum that promotes standards for IP based security systems.
+[ONVIF](https://www.onvif.org/) is an industry forum that promotes standards for IP-based security systems.
 
 It basically means there's a SOAP endpoint (remember that dead end?) that the camera exposes which allows you to control the
-camera. The standard includes zooming, panning, and adjusting the camera lens etc.., but my camera only allows you to take photos
-and capture the url for the live video feed.
+camera. The standard includes zooming, panning, adjusting the camera lens, etc., but my camera only allows you to take photos
+and capture the URL for the live video feed.
 
 This means I can use the FTP upload as a signal that the camera has detected movement, and then capture my own photo(s) for upload.
 
@@ -132,7 +132,7 @@ Slack has a mobile (and desktop) app and easy integration points. It supports no
 
 You need to register a web hook for a channel, which will give you a URL you can post messages to.
 
-How do I securely share the image to slack though? Azure Blob Storage allows you to create a Shared Access Signature, which
+How do I securely share the image to Slack, though? Azure Blob Storage allows you to create a Shared Access Signature, which
 gives you a URL allowing you to download files from blob storage, whilst keeping the files otherwise private.
 
 {% highlight js %}
@@ -151,7 +151,7 @@ webhook.send({
 
 {% endhighlight %}
 
-Now I get the photos posted to slack whenever movement is detected. Cool!
+Now I get the photos posted to Slack whenever movement is detected. Cool!
 
 ![](/images/sec-bot.png)
 
@@ -166,8 +166,8 @@ I tried employing Azure's [Custom Vision Service](https://www.customvision.ai/),
 make use of Microsoft's pre-trained image recognition models, and provide just a small set of your own classified images
 for it to learn from.
 
-I uploaded 50 example images, half containing a person, half not and let it think about it for a couple of hours.
-After it had trained it's model you get an API endpoint which you can then use to classify images.
+I uploaded 50 example images, half containing a person and half not, and let it think about them for a couple of hours.
+After it had trained its model, you get an API endpoint which you can then use to classify images.
 
 The endpoint will take either the image in the request body, or a link to it. I might as well use the same
 URL I use for slack:
@@ -218,8 +218,8 @@ export interface ClassificationResponse {
 
 ...
 
-const classication = await postToAi(sas.replace('/?', `/frontdoor/${blobName}?`))
-const prediction = classication.predictions.find(x => x.tagName === 'person')
+const classification = await postToAi(sas.replace('/?', `/frontdoor/${blobName}?`))
+const prediction = classification.predictions.find(x => x.tagName === 'person')
 if (((prediction?.probability || 0) * 100) > 50) {
   // there seems to be a human in the image
   // send a notification to slack as before...
@@ -229,7 +229,7 @@ if (((prediction?.probability || 0) * 100) > 50) {
 
 Now I get my results filtered to those that feature humans (mostly). It's probably about 90% accurate.
 
-To begin with I just posted the probability along with the image to slack so I could keep an eye on
+To begin with, I just posted the probability along with the image to Slack so I could keep an eye on
 performance.
 
 ## Next Steps

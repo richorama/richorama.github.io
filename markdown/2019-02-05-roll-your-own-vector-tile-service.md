@@ -3,13 +3,13 @@
 Published: 2019-02-05  
 Canonical HTML: https://richorama.github.io/2019/02/05/roll-your-own-vector-tile-service/
 
-Vector Tiles are an efficient way of displaying a large amount of data on a mapping control. This post we build a simple vector tile server using node. The server will generate mapping tiles on the fly, and return them to the browser as protobuf encoded vector tiles.
+Vector Tiles are an efficient way of displaying a large amount of data on a mapping control. In this post, we build a simple vector tile server using Node.js. The server will generate mapping tiles on the fly and return them to the browser as protobuf-encoded vector tiles.
 
 ---
 
 ![](/images/vector-tiles.png)
 
-Vector Tiles are an efficient way of displaying a large amount of data on a mapping control. The traditional approach of adding pushpins, or other layers in the browser fail with large amounts of data. The browser becomes sluggish when the number of points reaches 1000.
+Vector Tiles are an efficient way of displaying a large amount of data on a mapping control. The traditional approach of adding pushpins or other layers in the browser fails with large amounts of data. The browser becomes sluggish when the number of points reaches 1,000.
 
 Colleagues of mine have produced an [excellent workshop](https://github.com/geoplex/foss4g-oceania-2018-workshop) with detailed steps on how to build your own vector tile layers using Postgres, PostGIS, Geoserver and React.js. I was curious to find if there was a more 'lightweight' way of achieving the same goal.
 
@@ -17,9 +17,9 @@ In this post, I use three JavaScript libraries:
 
 * [geojson-vt](https://github.com/mapbox/geojson-vt) calculates the features to render on a vector tile.
 * [vt-pbf](https://github.com/mapbox/vt-pbf) encodes these features in a [MVT](https://docs.mapbox.com/vector-tiles/specification/) protobuf format.
-* [OpenLayers](https://github.com/openlayers/openlayers) is a browser based mapping component used to display the tiles.
+* [OpenLayers](https://github.com/openlayers/openlayers) is a browser-based mapping component used to display the tiles.
 
-We can build a simple vector tile server using node. The server will generate mapping tiles on the fly, and return them to the browser as protobuf encoded vector tiles.
+We can build a simple vector tile server using Node.js. The server will generate mapping tiles on the fly and return them to the browser as protobuf-encoded vector tiles.
 
 ## Building the Tile Server
 
@@ -37,7 +37,7 @@ const tileIndex = geojsonvt(data)
 const tile = tileIndex.getTile(z, x, y)
 {% endhighlight %}
 
-To encode the data as an MVT tile, we need to use `vt-pbf`
+To encode the data as an MVT tile, we need to use `vt-pbf`:
 
 {% highlight js %}
 // do this once on startup
@@ -196,4 +196,4 @@ The whole HTML file looks like this:
 
 ## Conclusion
 
-In conclusion, it's possible with a few lines of node.js, to build a vector tile service from a GeoJSON source file, without the need for a database. From my simple experiments, the tiles are generated quickly, and with a low payload size. This is probably a good solution if your source data is fairly low volume and changes infrequently.
+In conclusion, it's possible, with a few lines of Node.js, to build a vector tile service from a GeoJSON source file without the need for a database. From my simple experiments, the tiles are generated quickly and with a low payload size. This is probably a good solution if your source data is fairly low volume and changes infrequently.
