@@ -10,6 +10,7 @@ Detailed agent index: https://richorama.github.io/agents.md
 
 ## Posts
 
+- [A Magic 8 Ball That Makes Decisions](https://richorama.github.io/markdown/2026-11-20-decision-magic-8-ball.md): A tiny Python Magic 8 Ball is an excuse to try Microsoft-Decision-1.1, and explore when a fast, inexpensive decision model is a better fit than generating another paragraph of text.
 - [Building a Conversational Alexa Skill with Microsoft Foundry Agents](https://richorama.github.io/markdown/2026-08-06-alexa-foundry.md): A practical walkthrough for connecting an Alexa custom skill to a Microsoft Foundry agent using Azure Functions, managed identity, conversational context, and a latency-safe fallback.
 - [The Universe's Source Code Might Be Written in Octonions](https://richorama.github.io/markdown/2026-06-03-universes-source-code-octonions.md): An experiment in AI-assisted theoretical physics. What happens if you point a generative AI at one of the hardest unsolved problems in fundamental physics? The result is a framework with zero free parameters and 23 quantitative predictions — all matching experiment to 0.1–7%.
 - [Finding New Worlds - Using Python and Open Data to Discover an Exoplanet Candidate](https://richorama.github.io/markdown/2026-01-05-exoplanets.md): How we used Python, NASA's Kepler data, and systematic validation to detect KIC 8554498 b—a potential new exoplanet with an extraordinarily strong signal that may have been overlooked. A story of open science, technical challenges, and the power of accessible astronomy tools.

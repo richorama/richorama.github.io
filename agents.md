@@ -10,6 +10,12 @@ cloud architecture, AI, mapping, Microsoft Azure, and developer tools.
 
 # Blog posts
 
+## [A Magic 8 Ball That Makes Decisions](https://richorama.github.io/2026/11/20/decision-magic-8-ball/)
+
+Published 2026-11-20. A tiny Python Magic 8 Ball is an excuse to try Microsoft-Decision-1.1, and explore when a fast, inexpensive decision model is a better fit than generating another paragraph of text.
+
+[Markdown](https://richorama.github.io/markdown/2026-11-20-decision-magic-8-ball.md)
+
 ## [Building a Conversational Alexa Skill with Microsoft Foundry Agents](https://richorama.github.io/2026/08/06/alexa-foundry/)
 
 Published 2026-08-06. A practical walkthrough for connecting an Alexa custom skill to a Microsoft Foundry agent using Azure Functions, managed identity, conversational context, and a latency-safe fallback.
