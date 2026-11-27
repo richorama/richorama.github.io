@@ -4,7 +4,7 @@ title: About Richard Astbury
 permalink: /about/
 ---
 
-![](/images/me.jpg)
+<img src="/images/profile-2026.jpg" alt="Richard Astbury" class="profile-photo">
 
 Hi, my name is Richard Astbury, I work at Microsoft helping developers to succeed using the Azure cloud and AI. I'm a [Puralsight author](http://www.pluralsight.com/courses/microsoft-orleans-introduction) and an ex Microsoft MVP.
 
