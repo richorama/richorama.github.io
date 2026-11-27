@@ -1,6 +1,9 @@
 _site
 .sass-cache
 .DS_Store
+agents.md
+llms.txt
+markdown/
 
 # Ignore the config file that's used for gh-pages.
 _config.gh-pages.yml

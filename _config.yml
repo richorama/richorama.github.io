@@ -34,11 +34,6 @@ sass:
   compressed: true
 relative_links:
   enabled: false
-defaults:
-  - scope:
-      path: "markdown"
-    values:
-      sitemap: false
 
 plugins:
   - jekyll-seo-tag

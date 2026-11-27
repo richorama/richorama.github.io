@@ -7,7 +7,8 @@ require "yaml"
 ROOT = File.expand_path("..", __dir__)
 SITE_URL = "https://richorama.github.io"
 POSTS_DIR = File.join(ROOT, "_posts")
-MARKDOWN_DIR = File.join(ROOT, "markdown")
+OUTPUT_DIR = File.expand_path(ARGV.reject { |arg| arg == "--check" }.first || "_site", ROOT)
+MARKDOWN_DIR = File.join(OUTPUT_DIR, "markdown")
 
 def parse_post(path)
   source = File.read(path)
@@ -109,8 +110,8 @@ posts = Dir.glob(File.join(POSTS_DIR, "*.md")).map { |path| parse_post(path) }
 posts.sort_by! { |post| post[:date] }.reverse!
 
 outputs = {
-  File.join(ROOT, "agents.md") => agents_index(posts),
-  File.join(ROOT, "llms.txt") => llms_index(posts)
+  File.join(OUTPUT_DIR, "agents.md") => agents_index(posts),
+  File.join(OUTPUT_DIR, "llms.txt") => llms_index(posts)
 }
 posts.each do |post|
   outputs[File.join(MARKDOWN_DIR, post[:filename])] = markdown_post(post)
@@ -125,8 +126,8 @@ if ARGV.include?("--check")
 
   unless stale.empty?
     warn "Agent content is out of date:"
-    stale.each { |path| warn "  #{path.delete_prefix("#{ROOT}/")}" }
-    warn "Run: ruby scripts/generate-agent-content.rb"
+    stale.each { |path| warn "  #{path.delete_prefix("#{OUTPUT_DIR}/")}" }
+    warn "Run: ruby scripts/generate-agent-content.rb #{OUTPUT_DIR}"
     exit 1
   end
 
