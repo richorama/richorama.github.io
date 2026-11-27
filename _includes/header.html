@@ -4,6 +4,9 @@
       <a href="{{ site.url }}" class="site-title">{{ site.title }}</a>
       <nav class="site-nav right">
         {% include navigation.html %}
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          Dark
+        </button>
       </nav>
       <div class="clearfix"></div>
       {% if site.show_social_icons %}

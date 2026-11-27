@@ -17,6 +17,12 @@
   />
   {% endif %}
 
+  <script>
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+
   <link
     rel="stylesheet"
     href="{{ "/css/pixyll.css" | prepend: site.baseurl }}"
@@ -50,6 +56,7 @@
     };
   </script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="{{ "/js/theme.js" | prepend: site.baseurl }}"></script>
 
   {% seo %}
 </head>

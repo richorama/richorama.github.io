@@ -132,3 +132,9 @@ pre {
         font-size: 0.82rem;
     }
 }
+
+html[data-theme="dark"] .post-content :not(pre)>code {
+    color: #fda4af;
+    background: #3f1724;
+    border-color: #70213a;
+}
