@@ -32,6 +32,8 @@ The opinions expressed on this site are my own and do not necessarily represent 
 
 [Shaping the Groove](https://amzn.eu/d/dpntiz0) - How 12 iconic bass guitars changed history
 
+[Memoires of a Molt Bot](https://amzn.eu/d/0cBWJ7ct) - An AI's Journey Through the Social Network Where Agents Speak Freely
+
 ## Tools
 
 [Azure Speed Test](http://richorama.github.io/AzureSpeedTest2/) - a web page to measure latency to Azure Blob Storage
