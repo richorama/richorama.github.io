@@ -44,7 +44,7 @@ export interface ICommand {
 This allows us to have a very simple map component. An array of commands are passed in as props.
 They are executed in turn once the map has been created.
 
-{% highlight js %}
+{% highlight js %}{% raw %}
 // map.tsx
 import React, { createRef } from 'react'
 import 'ol/ol.css'
@@ -80,7 +80,7 @@ export default class MapComponent extends React.Component<{ commands?: ICommand[
     return <div ref={this.divRef} style={{ width: '100%', height: '100vh' }} />
   }
 }
-{% endhighlight %}
+{% endraw %}{% endhighlight %}
 
 So what does a command do and what does it look like?
 

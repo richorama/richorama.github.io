@@ -10,6 +10,12 @@ cloud architecture, AI, mapping, Microsoft Azure, and developer tools.
 
 # Blog posts
 
+## [From 8086 to AI: Teaching a Model to Play Xenon 2](https://richorama.github.io/2026/11/27/xenon-2-from-8086-to-ai/)
+
+Published 2026-11-27. Recovering Xenon 2 from a DOS executable turned into an experiment in headless simulation, AI decision-making, memory and recursive improvement. The AI eventually beat the first boss with checkpoint training, then failed spectacularly when I stopped pausing the clock.
+
+[Markdown](https://richorama.github.io/markdown/2026-11-27-xenon-2-from-8086-to-ai.md)
+
 ## [A Magic 8 Ball That Makes Decisions](https://richorama.github.io/2026/11/20/decision-magic-8-ball/)
 
 Published 2026-11-20. A tiny Python Magic 8 Ball is an excuse to try Microsoft-Decision-1.1 and explore when a fast, inexpensive decision model is a better fit than generating another paragraph of text.
